@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import ProductsSection from './components/ProductsSection.jsx';
 import RecipesSection from './components/RecipesSection.jsx';
+import TestimonialsSection from './components/TestimonialsSection.jsx';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <AboutSection />
         <ProductsSection />
         <RecipesSection />
+        <TestimonialsSection />
       </main>
     </div>
   );
