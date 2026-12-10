@@ -1,56 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
-const HERO_SLIDES = [
+const HERO_AUTOPLAY_MS = 4000;
+
+const HERO_PRODUCT_IMAGES = [
   {
-    titleLine1: 'Traditional Rice.',
-    titleLine2: 'Daily Goodness.',
-    description:
-      'A range of Sri Lankan traditional rice and rice porridge, made from wholesome, everyday meals.',
-    objectPosition: 'center 46%',
-    scale: 1.03,
+    id: 'suwandel-porridge',
+    src: '/assets/hero-products-1.png',
+    alt: 'Sobako Suwandel Traditional Rice and Corn Traditional Rice Porridge packs',
   },
   {
-    titleLine1: 'Heritage Grains.',
-    titleLine2: 'Pure Nutrition.',
-    description:
-      'Heirloom varieties cultivated naturally in Sri Lankan paddy fields, rich in fiber and antioxidants.',
-    objectPosition: 'center 40%',
-    scale: 1.07,
-  },
-  {
-    titleLine1: 'Wholesome Bowls.',
-    titleLine2: 'Ready in Minutes.',
-    description:
-      'Nourishing traditional rice porridges crafted for busy mornings and balanced family wellness.',
-    objectPosition: 'center 52%',
-    scale: 1.05,
+    id: 'madathawalu-mavee',
+    src: '/assets/hero-products-2.png',
+    alt: 'Sobako Madathawalu and Mavee Traditional Rice packs',
   },
 ];
 
 export default function Hero() {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [imageIndex, setImageIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const changeSlide = (nextIdx) => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setSlideIndex(nextIdx);
-      setIsTransitioning(false);
-    }, 220);
-  };
+  const handlePrev = useCallback(() => {
+    setImageIndex(
+      (prev) => (prev - 1 + HERO_PRODUCT_IMAGES.length) % HERO_PRODUCT_IMAGES.length
+    );
+  }, []);
 
-  const handlePrev = () => {
-    const nextIdx = (slideIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
-    changeSlide(nextIdx);
-  };
+  const handleNext = useCallback(() => {
+    setImageIndex((prev) => (prev + 1) % HERO_PRODUCT_IMAGES.length);
+  }, []);
 
-  const handleNext = () => {
-    const nextIdx = (slideIndex + 1) % HERO_SLIDES.length;
-    changeSlide(nextIdx);
-  };
+  // Auto-change hero product images every 4 seconds (resets on manual click, pauses on hover)
+  useEffect(() => {
+    if (isPaused) return undefined;
 
-  const activeSlide = HERO_SLIDES[slideIndex];
+    const timer = setInterval(() => {
+      setImageIndex((prev) => (prev + 1) % HERO_PRODUCT_IMAGES.length);
+    }, HERO_AUTOPLAY_MS);
+
+    return () => clearInterval(timer);
+  }, [isPaused, imageIndex]);
 
   return (
     <section className="hero-section" aria-label="Hero Banner">
@@ -60,12 +48,57 @@ export default function Hero() {
           src="/assets/hero-bg.jpg"
           alt="Serene misty morning over a Sri Lankan traditional rice paddy field with distant hills"
           className="hero-bg-image"
-          style={{
-            objectPosition: activeSlide.objectPosition,
-            transform: `scale(${activeSlide.scale})`,
-          }}
         />
         <div className="hero-mist-overlay" />
+      </div>
+
+      {/* Left-Side Waving Golden Rice Plant & Drifting Seeds */}
+      <div className="hero-rice-accent" aria-hidden="true">
+        <img
+          src="/assets/hero-rice-plant.png"
+          alt=""
+          className="hero-rice-stalk hero-rice-stalk--back"
+        />
+        <img
+          src="/assets/hero-rice-plant.png"
+          alt=""
+          className="hero-rice-stalk hero-rice-stalk--front"
+        />
+        <div className="hero-rice-seeds">
+          <span className="rice-seed seed-1" />
+          <span className="rice-seed seed-2" />
+          <span className="rice-seed seed-3" />
+          <span className="rice-seed seed-4" />
+          <span className="rice-seed seed-5" />
+          <span className="rice-seed seed-6" />
+          <span className="rice-seed seed-7" />
+        </div>
+      </div>
+
+      {/* Center Floating Hero Product Packs Showcase (Single Smooth Transition Every 4s) */}
+      <div
+        className="hero-product-stage"
+        aria-live="polite"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div className="hero-product-glow" aria-hidden="true" />
+        <div className="hero-product-frame">
+          {HERO_PRODUCT_IMAGES.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`hero-product-slide ${idx === imageIndex ? 'is-active' : ''}`}
+              aria-hidden={idx !== imageIndex}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                className="hero-product-img"
+              />
+            </div>
+          ))}
+        </div>
+        <div className="hero-product-shadow" aria-hidden="true" />
       </div>
 
       {/* Right-Side Vertical Carousel / Slide Controls */}
@@ -74,7 +107,7 @@ export default function Hero() {
           className="slider-arrow-btn"
           type="button"
           onClick={handlePrev}
-          aria-label="Previous slide"
+          aria-label="Previous product image"
           title="Previous"
         >
           <svg viewBox="0 0 16 14" width="11" height="10" aria-hidden="true">
@@ -85,7 +118,7 @@ export default function Hero() {
           className="slider-arrow-btn"
           type="button"
           onClick={handleNext}
-          aria-label="Next slide"
+          aria-label="Next product image"
           title="Next"
         >
           <svg viewBox="0 0 16 14" width="11" height="10" aria-hidden="true">
@@ -94,20 +127,20 @@ export default function Hero() {
         </button>
       </div>
 
-      {/* Bottom Foreground Content Bar */}
+      {/* Bottom Foreground Content Bar (Unchanged) */}
       <div className="hero-content-wrapper">
-        <div className={`hero-bottom-grid ${isTransitioning ? 'is-transitioning' : ''}`}>
+        <div className="hero-bottom-grid">
           {/* Bottom Left: Main Headline */}
           <div className="hero-headline-col">
             <h1 className="hero-title">
-              <span>{activeSlide.titleLine1}</span>
-              <span>{activeSlide.titleLine2}</span>
+              <span>Traditional Rice.</span>
+              <span>Daily Goodness.</span>
             </h1>
           </div>
 
           {/* Bottom Center: CTA Button */}
           <div className="hero-cta-col">
-            <a href="#shop" className="btn-shop-now">
+            <a href="#products" className="btn-shop-now">
               <span>Shop Now</span>
               <svg
                 className="arrow-icon"
@@ -129,7 +162,9 @@ export default function Hero() {
 
           {/* Bottom Right: Subtitle Description */}
           <div className="hero-desc-col">
-            <p className="hero-description">{activeSlide.description}</p>
+            <p className="hero-description">
+              A range of Sri Lankan traditional rice and rice porridge, made from wholesome, everyday meals.
+            </p>
           </div>
         </div>
       </div>

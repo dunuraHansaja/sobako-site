@@ -5,6 +5,8 @@ import AboutSection from './components/AboutSection.jsx';
 import ProductsSection from './components/ProductsSection.jsx';
 import RecipesSection from './components/RecipesSection.jsx';
 import TestimonialsSection from './components/TestimonialsSection.jsx';
+import AvailabilitySection from './components/AvailabilitySection.jsx';
+import Footer from './components/Footer.jsx';
 
 export default function App() {
   return (
@@ -16,7 +18,9 @@ export default function App() {
         <ProductsSection />
         <RecipesSection />
         <TestimonialsSection />
+        <AvailabilitySection />
       </main>
+      <Footer />
     </div>
   );
 }
