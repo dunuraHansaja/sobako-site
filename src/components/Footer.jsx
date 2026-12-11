@@ -61,7 +61,7 @@ export default function Footer({ onNavigate }) {
       {/* Vintage Sri Lankan Pela & Rice Paddy Etching Background */}
       <div className="footer-bg-layer" aria-hidden="true">
         <img
-          src="/assets/footer-bg.jpg"
+          src="/assets/footer-bg-sketch.jpg"
           alt=""
           className="footer-bg-img"
           loading="lazy"
@@ -73,25 +73,36 @@ export default function Footer({ onNavigate }) {
         <div className="footer-main-grid">
           {/* Left Column: Brand Logo, Awards & Global Certifications */}
           <div className="footer-brand-col">
-            <a href="#" className="footer-brand-logo" aria-label="Sobako Home">
+            <a
+              href="#"
+              className="footer-brand-logo"
+              aria-label="Sobako Home"
+              onClick={(e) => {
+                if (!onNavigate) return;
+                e.preventDefault();
+                onNavigate('home');
+              }}
+            >
               <span className="footer-brand-wordmark">
                 Sob
                 <span className="footer-leaf-letter">
                   a
                   <svg
                     className="footer-brand-leaf"
-                    viewBox="0 0 28 24"
+                    viewBox="0 0 40 54"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true"
                   >
                     <path
-                      d="M4 20C4 10.5 13 2.5 25.5 2.5C23.5 14 15.5 21 4 20Z"
-                      fill="#0f6c36"
+                      d="M5 52C1 34 9 10 37 2C41 24 33 46 5 52Z"
+                      fill="currentColor"
                     />
                     <path
-                      d="M1.5 16.5C1.5 9.5 7 4.5 14 3.8C11.5 11.5 7.5 16.5 1.5 16.5Z"
-                      fill="#1d8a4b"
+                      d="M7 49C13 36 21 22 33 8"
+                      stroke="#f8e7d8"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
                     />
                   </svg>
                 </span>
@@ -291,7 +302,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Bottom Copyright & Credit Bar */}
         <div className="footer-bottom-bar">
-          <p className="footer-copyright">©2026 Sobako All Rights Reserved</p>
+          <p className="footer-copyright">©2026 Sobako. All Rights Reserved</p>
           <p className="footer-credit">Web design and develop by Oora Labz</p>
         </div>
       </div>

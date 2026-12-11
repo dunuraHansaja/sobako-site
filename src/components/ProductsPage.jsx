@@ -364,6 +364,27 @@ export default function ProductsPage() {
     Boolean(priceSort) ||
     maxPrice < 2500;
 
+  const handleCardMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = ((x - 0.5) * 9).toFixed(2);
+    const rotateX = ((0.5 - y) * 9).toFixed(2);
+    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--rx', `${rotateX}deg`);
+    card.style.setProperty('--ry', `${rotateY}deg`);
+  };
+
+  const handleCardMouseLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '40%');
+  };
+
   return (
     <div className="products-page">
       {/* ====================================================================
@@ -716,6 +737,8 @@ export default function ProductsPage() {
                         key={product.id}
                         className="pp-product-card"
                         style={{ animationDelay: `${idx * 55}ms` }}
+                        onMouseMove={handleCardMouseMove}
+                        onMouseLeave={handleCardMouseLeave}
                       >
                         {/* Subtle Raksha Watermark Reveal on Hover */}
                         <img

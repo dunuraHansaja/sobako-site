@@ -249,10 +249,12 @@ const PRODUCT_CATEGORIES = [
 ];
 
 export default function ProductsSection({ onOpenProducts }) {
-  // Default to index 1 (the 2nd tab button colored dark brown, matching the reference image)
-  const [activeCategoryIdx, setActiveCategoryIdx] = useState(1);
+  // Default to index 0 (the 1st tab button colored dark brown by default)
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
   const [isSwitching, setIsSwitching] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [wishlistedIds, setWishlistedIds] = useState([]);
+  const [cartAddedId, setCartAddedId] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -296,6 +298,40 @@ export default function ProductsSection({ onOpenProducts }) {
 
   const currentCategory = PRODUCT_CATEGORIES[activeCategoryIdx];
 
+  const handleCardMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = ((x - 0.5) * 8).toFixed(2);
+    const rotateX = ((0.5 - y) * 8).toFixed(2);
+    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--rx', `${rotateX}deg`);
+    card.style.setProperty('--ry', `${rotateY}deg`);
+  };
+
+  const handleCardMouseLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '40%');
+  };
+
+  const toggleWishlist = (id) => {
+    setWishlistedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const triggerCartFeedback = (id) => {
+    setCartAddedId(id);
+    setTimeout(() => {
+      setCartAddedId((curr) => (curr === id ? null : curr));
+    }, 950);
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -322,8 +358,18 @@ export default function ProductsSection({ onOpenProducts }) {
           {/* Left Side: 2x2 Product Grid + Vertical Left/Right Arrows */}
           <div className="products-grid-area">
             <div className={`products-cards-grid ${isSwitching ? 'is-switching' : ''}`}>
-              {currentCategory.products.map((product) => (
-                <article key={product.id} className="product-card">
+              {currentCategory.products.map((product, cardIdx) => {
+                const isWishlisted = wishlistedIds.includes(product.id);
+                const isAdded = cartAddedId === product.id;
+
+                return (
+                <article
+                  key={product.id}
+                  className="product-card"
+                  style={{ '--card-i': cardIdx }}
+                  onMouseMove={handleCardMouseMove}
+                  onMouseLeave={handleCardMouseLeave}
+                >
                   {/* Hover Watermark (Traditional Sri Lankan Raksha Mask) */}
                   <img
                     src="/assets/card-raksha-watermark.png"
@@ -361,41 +407,56 @@ export default function ProductsSection({ onOpenProducts }) {
                         {/* Add to Cart with + Badge Icon */}
                         <button
                           type="button"
-                          className="product-action-btn"
+                          className={`product-action-btn ${isAdded ? 'is-added' : ''}`}
+                          onClick={() => triggerCartFeedback(product.id)}
                           aria-label="Add to cart"
                           title="Add to cart"
                         >
-                          <svg
-                            viewBox="0 0 26 24"
-                            width="22"
-                            height="20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M2 3.5H4.6L6.8 14.5H18.4L20.4 7H6"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <circle cx="8.2" cy="18.5" r="1.4" fill="currentColor" />
-                            <circle cx="17" cy="18.5" r="1.4" fill="currentColor" />
-                            {/* Plus badge circle on top-right of cart */}
-                            <circle cx="20.5" cy="5.5" r="4.2" fill="#3a2518" />
-                            <path
-                              d="M20.5 3.6V7.4M18.6 5.5H22.4"
-                              stroke="#faebd7"
-                              strokeWidth="1.3"
-                              strokeLinecap="round"
-                            />
-                          </svg>
+                          {isAdded ? (
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="20"
+                              height="20"
+                              fill="none"
+                              stroke="#0d6835"
+                              strokeWidth="2.3"
+                            >
+                              <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          ) : (
+                            <svg
+                              viewBox="0 0 26 24"
+                              width="22"
+                              height="20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M2 3.5H4.6L6.8 14.5H18.4L20.4 7H6"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              <circle cx="8.2" cy="18.5" r="1.4" fill="currentColor" />
+                              <circle cx="17" cy="18.5" r="1.4" fill="currentColor" />
+                              {/* Plus badge circle on top-right of cart */}
+                              <circle cx="20.5" cy="5.5" r="4.2" fill="#3a2518" />
+                              <path
+                                d="M20.5 3.6V7.4M18.6 5.5H22.4"
+                                stroke="#faebd7"
+                                strokeWidth="1.3"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          )}
                         </button>
 
                         {/* Wishlist Outline Heart Icon */}
                         <button
                           type="button"
-                          className="product-action-btn"
+                          className={`product-action-btn ${isWishlisted ? 'is-wishlisted' : ''}`}
+                          onClick={() => toggleWishlist(product.id)}
                           aria-label="Add to wishlist"
                           title="Add to wishlist"
                         >
@@ -403,7 +464,7 @@ export default function ProductsSection({ onOpenProducts }) {
                             viewBox="0 0 24 24"
                             width="19"
                             height="19"
-                            fill="none"
+                            fill={isWishlisted ? 'currentColor' : 'none'}
                             xmlns="http://www.w3.org/2000/svg"
                           >
                             <path
@@ -419,7 +480,8 @@ export default function ProductsSection({ onOpenProducts }) {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             {/* Vertical Left/Right Arrows Next to Bottom-Right of Grid */}
@@ -467,6 +529,7 @@ export default function ProductsSection({ onOpenProducts }) {
                     aria-selected={isActive}
                     aria-label={`Category ${idx + 1}: ${cat.bannerTitleLine2}`}
                     className={`category-tab-btn ${isActive ? 'is-active' : ''}`}
+                    style={{ '--tab-i': idx }}
                     onClick={() => handleSelectCategory(idx)}
                   />
                 );
