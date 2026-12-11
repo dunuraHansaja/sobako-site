@@ -1,17 +1,33 @@
 import React, { useState, useEffect } from 'react';
 
 const NAV_ITEMS = [
-  { label: 'Products', href: '#products' },
-  { label: 'Recipes', href: '#recipes' },
-  { label: 'B2B', href: '#b2b' },
-  { label: 'Blogs', href: '#blogs' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Products', page: 'products', section: null, href: '#products-page' },
+  { label: 'Recipes', page: 'home', section: 'recipes', href: '#recipes' },
+  { label: 'B2B', page: 'home', section: 'availability', href: '#b2b' },
+  { label: 'Blogs', page: 'blogs', section: null, href: '#blogs-page' },
+  { label: 'About Us', page: 'home', section: 'about', href: '#about' },
+  { label: 'Contact Us', page: 'contact', section: null, href: '#contact-page' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const handleLinkClick = (e, item) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(item.page, item.section);
+    }
+    setMobileMenuOpen(false);
+  };
+
+  const handleLogoClick = (e) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('home');
+    }
+    setMobileMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -38,7 +54,7 @@ export default function Navbar() {
     <header className={`navbar ${isScrolled ? 'navbar--glass' : ''}`}>
       <div className="navbar-inner">
         {/* Brand Logo */}
-        <a href="#" className="brand-logo" aria-label="Sobako Home">
+        <a href="#" className="brand-logo" aria-label="Sobako Home" onClick={handleLogoClick}>
           <span className="brand-wordmark">
             Sob
             <span className="leaf-letter">
@@ -67,11 +83,22 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav className="nav-links" aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.label} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              (item.page === 'products' && currentPage === 'products') ||
+              (item.page === 'blogs' && currentPage === 'blogs') ||
+              (item.page === 'contact' && currentPage === 'contact');
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`nav-link ${isActive ? 'is-active' : ''}`}
+                onClick={(e) => handleLinkClick(e, item)}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Action Icons & Mobile Hamburger Button */}
@@ -121,7 +148,7 @@ export default function Navbar() {
               key={item.label}
               href={item.href}
               className="mobile-nav-link"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => handleLinkClick(e, item)}
             >
               {item.label}
             </a>

@@ -81,7 +81,7 @@ function TornPaperBackground() {
   );
 }
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ onOpenContact }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -170,7 +170,16 @@ export default function TestimonialsSection() {
             <br />
             our rice porridge.
           </p>
-          <a href="#contact" className="btn-what-about-you">
+          <a
+            href="#contact-page"
+            className="btn-what-about-you"
+            onClick={(e) => {
+              if (onOpenContact) {
+                e.preventDefault();
+                onOpenContact();
+              }
+            }}
+          >
             <span>What about You</span>
             <svg
               className="arrow-icon"

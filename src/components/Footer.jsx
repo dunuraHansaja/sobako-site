@@ -18,7 +18,7 @@ const SUPPORT_LINKS = [
   { label: 'Terms & Conditions', href: '#terms' },
 ];
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -180,7 +180,26 @@ export default function Footer() {
                 <ul className="footer-link-list">
                   {EXPLORE_LINKS.map((item) => (
                     <li key={item.label}>
-                      <a href={item.href} className="footer-link">
+                      <a
+                        href={item.href}
+                        className="footer-link"
+                        onClick={(e) => {
+                          if (!onNavigate) return;
+                          if (item.label === 'Products') {
+                            e.preventDefault();
+                            onNavigate('products');
+                          } else if (item.label === 'Contact Us') {
+                            e.preventDefault();
+                            onNavigate('contact');
+                          } else if (item.label === 'Home') {
+                            e.preventDefault();
+                            onNavigate('home');
+                          } else if (item.href.startsWith('#') && item.href.length > 1) {
+                            e.preventDefault();
+                            onNavigate('home', item.href.slice(1));
+                          }
+                        }}
+                      >
                         {item.label}
                       </a>
                     </li>

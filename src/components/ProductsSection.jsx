@@ -248,7 +248,7 @@ const PRODUCT_CATEGORIES = [
   },
 ];
 
-export default function ProductsSection() {
+export default function ProductsSection({ onOpenProducts }) {
   // Default to index 1 (the 2nd tab button colored dark brown, matching the reference image)
   const [activeCategoryIdx, setActiveCategoryIdx] = useState(1);
   const [isSwitching, setIsSwitching] = useState(false);
@@ -507,7 +507,16 @@ export default function ProductsSection() {
 
                 <p className="banner-choices-label">{currentCategory.choicesText}</p>
 
-                <a href="#heritage" className="btn-explore-heritage">
+                <a
+                  href="#products-page"
+                  className="btn-explore-heritage"
+                  onClick={(e) => {
+                    if (onOpenProducts) {
+                      e.preventDefault();
+                      onOpenProducts();
+                    }
+                  }}
+                >
                   <span>Explore Our Heritage</span>
                   <svg
                     className="arrow-icon"

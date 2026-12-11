@@ -80,7 +80,7 @@ function TiltRetailerCard({ retailer, delayMs }) {
   );
 }
 
-export default function AvailabilitySection() {
+export default function AvailabilitySection({ onOpenProducts }) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -165,7 +165,16 @@ export default function AvailabilitySection() {
 
             {/* Overlaid 'Order Now ->' Button Positioned Over Lower Center of Tote Bag */}
             <div className="availability-cta-overlay">
-              <a href="#products" className="btn-order-now">
+              <a
+                href="#products-page"
+                className="btn-order-now"
+                onClick={(e) => {
+                  if (onOpenProducts) {
+                    e.preventDefault();
+                    onOpenProducts();
+                  }
+                }}
+              >
                 <span className="btn-order-label">Order Now</span>
                 <svg
                   className="arrow-icon"

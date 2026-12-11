@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-const HERO_AUTOPLAY_MS = 4000;
+const HERO_AUTOPLAY_MS = 6000;
 
 const HERO_PRODUCT_IMAGES = [
   {
@@ -15,7 +15,7 @@ const HERO_PRODUCT_IMAGES = [
   },
 ];
 
-export default function Hero() {
+export default function Hero({ onOpenProducts }) {
   const [imageIndex, setImageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -140,7 +140,16 @@ export default function Hero() {
 
           {/* Bottom Center: CTA Button */}
           <div className="hero-cta-col">
-            <a href="#products" className="btn-shop-now">
+            <a
+              href="#products-page"
+              className="btn-shop-now"
+              onClick={(e) => {
+                if (onOpenProducts) {
+                  e.preventDefault();
+                  onOpenProducts();
+                }
+              }}
+            >
               <span>Shop Now</span>
               <svg
                 className="arrow-icon"
