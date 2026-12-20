@@ -7,336 +7,479 @@ const BLOG_CATEGORIES = [
   'Company News',
   'News',
   'Food',
+  'Lifestyle & Heritage',
 ];
 
-const BLOG_POSTS = [
-  // Center Featured #1
+const HERO_TALL_CAROUSEL = [
   {
-    id: 'featured-1',
-    slot: 'center-1',
+    id: 'tall-1',
+    isNew: true,
     category: 'Food',
     title: 'Traditional Rice Varieties You Should Try',
-    excerptLead:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Cultivated for generations across Sri Lanka’s fertile paddy valleys, heritage grains retain their natural bran fiber, essential minerals, and earthy aroma. Slow-cooked into a creamy morning porridge, Heen Bovitiya delivers gentle, lasting energy and a comforting taste of home. A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Exploring ',
-    excerptLink: 'Bovitiya (Osbeckia)',
-    excerptTail: ' offers natural wellness benefits for your everyday diet.',
+    excerpt:
+      'Explore traditional Sri Lankan rice varieties and their unique flavours, nutrition, and everyday uses.',
+    date: 'Nov 28, 2026',
+    readTime: '6 min read',
     image: '/assets/blog-featured-tin.jpg',
-    updatedAt: '2026/09/25 10:30 AM',
     author: 'Sobako Editorial',
     views: 239,
     paragraphs: [
       'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia octandra) paired with heirloom red rice offers remarkable natural wellness benefits for your everyday diet. For generations, Sri Lankan households have cherished these unpolished grains for their slow-releasing energy, rich mineral profile, and comforting aroma.',
-      'Unlike heavily refined modern grains, traditional varieties such as Suwandel, Kalu Heenati, Madathawalu, and Kuruluthuda retain their outer bran layers packed with dietary fiber, iron, zinc, and natural plant antioxidants that support balanced digestion and sustained daily vitality.',
-      'Whether enjoyed as a warm morning porridge or a wholesome lunchtime rice and curry platter, introducing Sobako’s carefully selected traditional grains into your kitchen reconnects your family with authentic Sri Lankan culinary heritage—without artificial preservatives or additives.',
+      'Unlike heavily refined modern grains, traditional varieties such as Suwandel, Kalu Heenati, Madathawalu, and Kuruluthuda retain their outer bran layers packed with dietary fiber, iron, zinc, and natural plant antioxidants.',
+      'Whether enjoyed as a warm morning porridge or a wholesome lunchtime rice and curry platter, introducing Sobako’s carefully selected traditional grains into your kitchen reconnects your family with authentic Sri Lankan culinary heritage.',
     ],
     highlights: [
       'Naturally gluten-free and rich in slow-digesting complex carbohydrates.',
       'Supports healthy liver function and gentle morning digestion with Heen Bovitiya.',
       'Packed with natural iron, B-vitamins, and protective plant antioxidants.',
       'Cultivated using sustainable Sri Lankan farming traditions with zero preservatives.',
-      'Quick and effortless to prepare for busy weekday breakfasts or family dinners.',
-      'Certified under ISO 22000:2018, HACCP, USDA Organic, and JAS Organic standards.',
     ],
   },
-  // Center Featured #2
   {
-    id: 'featured-2',
-    slot: 'center-2',
-    category: 'Food',
-    title: 'Traditional Rice Varieties You Should Try',
-    excerptLead:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Known across Sri Lanka as a cornerstone of traditional Ayurvedic morning nourishment, heirloom rice porridge delivers slow-releasing energy and natural antioxidants in every wholesome bowl. A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Simmered with creamy coconut milk and fresh herbal leaves, it is a gentle, nourishing start for the whole family. Adding ',
-    excerptLink: 'Bovitiya (Osbeckia)',
-    excerptTail: ' offers natural wellness benefits for your everyday diet.',
+    id: 'tall-2',
+    isNew: true,
+    category: 'Wellness & Nutrition',
+    title: 'Morning Kola Kenda: Sri Lanka’s Herbal Tonic',
+    excerpt:
+      'How tender botanical leaves and heirloom red rice come together for gentle, lasting morning vitality.',
+    date: 'Nov 24, 2026',
+    readTime: '5 min read',
     image: '/assets/blog-feature-2.jpg',
-    updatedAt: '2026/09/22 09:15 AM',
     author: 'Dr. Kavindi Perera',
-    views: 318,
+    views: 312,
     paragraphs: [
-      'Known across Sri Lanka as a cornerstone of traditional Ayurvedic morning nourishment, Heen Bovitiya Kola Kenda combines tender purple-blossomed botanical leaves with heirloom red rice and creamy coconut milk for a restorative bowl of daily goodness.',
-      'With Sobako’s Traditional Heen Bovitiya Rice Porridge, you can experience that exact authentic village taste and nutritional density in just minutes—perfect for modern households who refuse to compromise on natural ingredients.',
-      'Rich in anthocyanins and natural herbal phytonutrients, each serving helps keep your energy steady through the morning while supporting holistic family wellness naturally.',
+      'Known across Sri Lanka as a cornerstone of traditional Ayurvedic morning nourishment, Heen Bovitiya Kola Kenda combines tender botanical leaves with heirloom red rice and creamy coconut milk.',
+      'With Sobako’s Traditional Rice Porridge range, you can enjoy that authentic village taste and nutritional density in just minutes—without artificial flavours or preservatives.',
     ],
     highlights: [
-      'Made with authentic Sri Lankan Heen Bovitiya leaves and heirloom red rice.',
+      'Made with authentic Sri Lankan botanical leaves and heirloom red rice.',
       'Zero artificial flavors, zero added colors, and 100% preservative-free.',
       'Ready to serve in under 5 minutes for effortless nutritious breakfasts.',
-      'Naturally low glycemic index ideal for balanced everyday energy.',
-      'Gentle on the stomach and suitable for children and elders alike.',
-      'Sourced directly from trusted local Sri Lankan farming communities.',
-    ],
-  },
-  // Left Column Cards (4)
-  {
-    id: 'left-1',
-    slot: 'left',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/blog-shelf-pouches.jpg',
-    updatedAt: '2026/09/19 11:40 AM',
-    author: 'Sobako Team',
-    views: 184,
-    paragraphs: [
-      'Every Sobako pack begins in fertile Sri Lankan paddy fields where generations of farmers nurture heirloom seed varieties with patience and care.',
-      'Our gentle milling and hygienic packaging preserve the natural bran nutrients and fragrant aroma of freshly harvested grain, ensuring every meal tastes authentically Sri Lankan.',
-      'Available across leading supermarkets and online with islandwide delivery, bringing traditional wellness home has never been simpler.',
-    ],
-    highlights: [
-      'Carefully cleaned and stone-free traditional rice varieties.',
-      'Airtight packaging locks in natural freshness and heirloom aroma.',
-      'Available in convenient 200g porridge packs and 800g family rice packs.',
-      'Trusted by Sri Lankan families at Cargills, Keells, and Arpico.',
-      '100% traceable to local Sri Lankan paddy harvests.',
-      'Backed by international food safety and organic certifications.',
-    ],
-  },
-  {
-    id: 'left-2',
-    slot: 'left',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/blog-rice-bowls.jpg',
-    updatedAt: '2026/09/16 02:10 PM',
-    author: 'Sobako Nutrition',
-    views: 215,
-    paragraphs: [
-      'Modern polished white rice strips away the most nutrient-dense layer of the grain. Traditional Sri Lankan heirloom varieties retain their natural bran, delivering essential micronutrients with every spoonful.',
-      'Incorporating heirloom red and golden rice varieties into your weekly meals promotes sustained fullness, better digestive health, and richer culinary flavor.',
-      'Pair Sobako heirloom rice with simple lentil curries and leafy mallung for a balanced, timeless Sri Lankan meal.',
-    ],
-    highlights: [
-      'Higher dietary fiber compared to refined polished white rice.',
-      'Natural source of iron, magnesium, and plant-based antioxidants.',
-      'Lower glycemic response for steady afternoon energy.',
-      'Naturally aromatic—enhances simple curries and stir-fries.',
-      'Supports biodiversity of ancient Sri Lankan rice cultivars.',
-      'Ideal for daily family lunches and wholesome meal prep.',
-    ],
-  },
-  {
-    id: 'left-3',
-    slot: 'left',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/blog-biryani-bowl.jpg',
-    updatedAt: '2026/09/14 04:05 PM',
-    author: 'Chef Nalin Silva',
-    views: 274,
-    paragraphs: [
-      'A classic Sri Lankan rice and curry plate is one of the world’s most naturally balanced meals—bringing together complex heirloom carbohydrates, plant proteins, leafy greens, and warming spices.',
-      'Start with a generous base of steamed Sobako Madathawalu or Suwandel rice, then layer golden parippu (dhal), crisp gotukola sambol, and coconut-rich vegetable curries.',
-      'This colorful harmony of flavors satisfies every palate while nourishing the body with wholesome, natural ingredients.',
-    ],
-    highlights: [
-      'Combines heirloom grains, legumes, and fresh leafy greens.',
-      'Naturally rich in warming digestive spices like turmeric and curry leaves.',
-      'Completely dairy-free and naturally gluten-free.',
-      'Easy to customize for weekday meal prep or Sunday family gatherings.',
-      'Pairs beautifully with Sobako Red Rice and Suwandel varieties.',
-      'Authentic island taste loved across generations.',
-    ],
-  },
-  {
-    id: 'left-4',
-    slot: 'left',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/blog-kraft-pouches.jpg',
-    updatedAt: '2026/09/10 09:00 AM',
-    author: 'Sobako Editorial',
-    views: 162,
-    paragraphs: [
-      'Behind every pack of Sobako traditional rice is a community of dedicated Sri Lankan farmers preserving ancient heirloom seeds that have thrived on this island for centuries.',
-      'Through fair partnerships, agricultural guidance, and consistent market access, Sobako empowers farming families to continue growing chemical-free, high-nutrition traditional rice varieties.',
-      'Every purchase you make directly supports sustainable rural livelihoods and keeps Sri Lanka’s rich grain heritage alive for future generations.',
-    ],
-    highlights: [
-      'Direct partnerships with Sri Lankan heirloom paddy growers.',
-      'Encourages eco-friendly, chemical-free traditional farming practices.',
-      'Fair farm-gate pricing supporting rural farming communities.',
-      'Preserves rare indigenous rice seeds from disappearing.',
-      'Rigorous quality testing from harvest to final packaging.',
-      'Bringing Sri Lankan Goodness Worldwide with pride.',
-    ],
-  },
-  // Right Column Cards (3 — first card has extended multi-line excerpt matching the exact mockup!)
-  {
-    id: 'right-1',
-    slot: 'right',
-    extendedExcerpt: true,
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Cultivated naturally across fertile Sri Lankan paddy fields, traditional red rice and herbal porridge blends deliver slow-releasing energy, natural dietary fiber, and authentic island flavour for busy mornings. A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet. Rich in plant antioxidants and completely free from artificial preservatives or colours, Sobako makes wholesome Sri Lankan nutrition effortless for your everyday diet while preserving generations of culinary heritage.',
-    image: '/assets/blog-platter.jpg',
-    updatedAt: '2026/09/20 08:30 AM',
-    author: 'Sobako Kitchen',
-    views: 291,
-    paragraphs: [
-      'Busy weekday mornings shouldn’t mean settling for sugary processed cereals. Sobako’s Traditional Rice Porridge gives your family a warm, creamy, nutrient-dense breakfast in just five minutes.',
-      'Simply simmer with water or light coconut milk, add a pinch of salt or a drizzle of kithul treacle, and top with toasted cashews or fresh fruit for an energizing start.',
-      'With 10 servings in every 200g pack, it’s an economical and deeply nourishing staple for every Sri Lankan kitchen.',
-    ],
-    highlights: [
-      'Cooks to a smooth, velvety porridge in under 5 minutes.',
-      'Delicious both savory (with jaggery/coconut) or lightly salted.',
-      '100% gluten-free with zero artificial thickeners or preservatives.',
-      'Rich in natural heirloom rice fiber for lasting fullness.',
-      'Kid-friendly creamy taste loved by the whole household.',
-      '10 wholesome servings in every convenient 200g pouch.',
-    ],
-  },
-  {
-    id: 'right-2',
-    slot: 'right',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/blog-curry-plate.jpg',
-    updatedAt: '2026/09/15 10:20 AM',
-    author: 'Sobako Wellness',
-    views: 248,
-    paragraphs: [
-      'Few breakfasts in the world rival the restorative power of traditional Sri Lankan Kola Kenda. Blending fresh leafy herbs with slow-cooked heirloom rice creates a naturally detoxifying, vitamin-rich tonic.',
-      'Sobako captures this heritage wisdom in clean, ready-to-cook herbal porridge blends—preserving the vibrant color, fresh aroma, and wholesome plant nutrients of real leaves.',
-      'Enjoy a steaming cup with a piece of pure kithul jaggery to awaken your senses gently every morning.',
-    ],
-    highlights: [
-      'Infused with authentic Sri Lankan medicinal greens and herbs.',
-      'Supports mental clarity, immunity, and natural hydration.',
-      'Zero artificial green dyes—100% real plant goodness.',
-      'Balanced with creamy heirloom rice for gentle sustained energy.',
-      'Effortless preparation without hours of leaf grinding.',
-      'A cherished Sri Lankan wellness ritual made modern.',
-    ],
-  },
-  {
-    id: 'right-3',
-    slot: 'right',
-    category: 'Food',
-    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
-    excerpt:
-      'A traditional Sri Lankan grain, Heen Bovitiya (Osbeckia) offers natural wellness benefits for your everyday diet.',
-    image: '/assets/recipe-featured-3.jpg',
-    updatedAt: '2026/09/08 03:45 PM',
-    author: 'Sobako Press',
-    views: 197,
-    paragraphs: [
-      'We are proud to share that Sobako continues to be recognized both locally and internationally for excellence in traditional food manufacturing, food safety, and authentic Sri Lankan quality.',
-      'With FDA registration, USDA Organic, JAS Certified Organic, ISO 22000:2018, and HACCP certifications, every pack leaving our facility meets the highest global standards.',
-      'Thank you to our loyal customers across Sri Lanka and abroad for making Sobako part of your daily wellness journey.',
-    ],
-    highlights: [
-      'Multiple national excellence awards for traditional food innovation.',
-      'Full compliance with ISO 22000:2018 and HACCP food safety systems.',
-      'USDA Organic and JAS Organic certified grain sourcing.',
-      'Expanding presence across supermarkets and international markets.',
-      'Commitment to 100% natural, preservative-free Sri Lankan products.',
-      'New healthy snacking and pasta ranges launching this season.',
     ],
   },
 ];
 
-export default function BlogsPage({ onOpenProducts }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activePost, setActivePost] = useState(null);
-  const [viewCounts, setViewCounts] = useState(() =>
-    BLOG_POSTS.reduce((acc, p) => ({ ...acc, [p.id]: p.views }), {})
+const HERO_WIDE_CAROUSEL = [
+  {
+    id: 'wide-1',
+    isNew: true,
+    category: 'Lifestyle & Heritage',
+    title: 'The Heritage of Sri Lankan Rice',
+    excerpt:
+      'A look into Sri Lanka’s rich rice heritage, farming traditions and cultural significance.',
+    date: 'Nov 10, 2026',
+    readTime: '5 min read',
+    image: '/assets/about-paddy.jpg',
+    author: 'Sobako Heritage Desk',
+    views: 418,
+    paragraphs: [
+      'For over two thousand years, Sri Lanka’s ancient irrigation tanks and lush terraced paddy valleys sustained hundreds of indigenous rice cultivars—each adapted to local soil, monsoon rhythms, and seasonal wellness needs.',
+      'Working hand in hand with local farming families, Sobako helps preserve rare heirloom seeds such as Suwandel, Batapolal, and Madathawalu so every pack carries forward living agricultural heritage.',
+    ],
+    highlights: [
+      'Direct partnerships with traditional Sri Lankan paddy growers.',
+      'Preserves biodiversity of ancient indigenous rice varieties.',
+      'Sustainably harvested without synthetic shortcuts.',
+    ],
+  },
+  {
+    id: 'wide-2',
+    isNew: true,
+    category: 'Company News',
+    title: 'From Village Paddy to Global Kitchens',
+    excerpt:
+      'How Sobako brings certified organic Sri Lankan goodness from rural harvests to families worldwide.',
+    date: 'Nov 02, 2026',
+    readTime: '4 min read',
+    image: '/assets/hero-bg.jpg',
+    author: 'Sobako Press',
+    views: 285,
+    paragraphs: [
+      'Every Sobako pack undergoes strict quality and food safety verification—holding ISO 22000:2018, HACCP, USDA Organic, JAS Organic, and FDA registrations.',
+      'Our mission remains simple: honouring Sri Lankan farmers while making wholesome traditional nutrition effortless for modern households everywhere.',
+    ],
+    highlights: [
+      'Certified ISO 22000:2018, HACCP, USDA Organic & JAS Organic.',
+      'Full farm-to-pack traceability across Sri Lanka.',
+    ],
+  },
+];
+
+const BENTO_CARDS = [
+  {
+    id: 'bento-2',
+    isNew: true,
+    area: 'card-2',
+    variant: 'compact',
+    category: 'Food',
+    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
+    date: 'Nov 20, 2026',
+    readTime: '4 min read',
+    image: '/assets/blog-rice-bowls.jpg',
+    author: 'Sobako Nutrition',
+    views: 215,
+    paragraphs: [
+      'Modern polished white rice strips away the most nutrient-dense bran layer. Traditional Sri Lankan heirloom varieties retain their natural bran, delivering essential iron, fibre, and micronutrients with every spoonful.',
+    ],
+    highlights: [
+      'Higher dietary fiber than refined polished white rice.',
+      'Natural source of iron, magnesium, and antioxidants.',
+    ],
+  },
+  {
+    id: 'bento-3',
+    isNew: true,
+    area: 'card-3',
+    variant: 'compact',
+    category: 'Food',
+    title: 'Rice & Spice: Everyday Sri Lankan Flavours',
+    date: 'Nov 18, 2026',
+    readTime: '4 min read',
+    image: '/assets/blog-platter.jpg',
+    author: 'Chef Nalin Silva',
+    views: 274,
+    paragraphs: [
+      'A classic Sri Lankan rice and curry plate brings together heirloom carbohydrates, lentil proteins, leafy mallung greens, and warming digestive spices in natural harmony.',
+    ],
+    highlights: [
+      'Naturally gluten-free and dairy-free family meal.',
+      'Pairs effortlessly with Sobako Suwandel and Red Rice.',
+    ],
+  },
+  {
+    id: 'bento-5',
+    isNew: true,
+    area: 'card-5',
+    variant: 'compact',
+    category: 'Product Stories',
+    title: 'Meet the Sobako Porridge Range',
+    date: 'Nov 05, 2026',
+    readTime: '4 min read',
+    image: '/assets/pouch-cat-1.png',
+    isProductPack: true,
+    author: 'Sobako Team',
+    views: 196,
+    paragraphs: [
+      'From creamy Corn & Rice Porridge to restorative Heen Bovitiya Herbal Kenda, our five signature blends bring authentic Sri Lankan breakfasts to your table in minutes.',
+    ],
+    highlights: [
+      '10 wholesome servings in every 200g airtight pouch.',
+      'Zero artificial colours or preservatives.',
+    ],
+  },
+  {
+    id: 'bento-6',
+    area: 'card-6',
+    variant: 'compact',
+    category: 'Food',
+    title: 'A Wholesome Breakfast with Rice Porridge',
+    date: 'Oct 28, 2026',
+    readTime: '4 min read',
+    image: '/assets/blog-biryani-bowl.jpg',
+    author: 'Sobako Kitchen',
+    views: 204,
+    paragraphs: [
+      'Starting your morning with warm, unrefined complex grains keeps energy steady through busy workdays without midday sugar crashes.',
+    ],
+    highlights: [
+      'Prepares in 5 minutes with water or coconut milk.',
+      'Loved by both children and elders.',
+    ],
+  },
+  {
+    id: 'bento-7',
+    area: 'card-7',
+    variant: 'superfood',
+    category: 'Wellness & Nutrition',
+    title: 'Why Traditional Grains Are a Modern Superfood',
+    excerpt:
+      'The amazing health benefits of indigenous Sri Lankan rice varieties, natural bran fibre, and why they belong on your family table today.',
+    date: 'Oct 15, 2026',
+    readTime: '6 min read',
+    image: '/assets/blog-feature-2.jpg',
+    author: 'Dr. Kavindi Perera',
+    views: 356,
+    paragraphs: [
+      'Rediscovered by nutritionists worldwide, indigenous Sri Lankan grains naturally pack anthocyanins, resistant starch, and trace minerals that support gut health and balanced blood sugar.',
+      'Adding just two servings of heirloom rice or porridge each week makes a meaningful difference to everyday family wellness.',
+    ],
+    highlights: [
+      'Rich in natural plant anthocyanins and bran fiber.',
+      'Low glycemic response for sustained daily energy.',
+      '100% gluten-free whole-grain nutrition.',
+    ],
+  },
+  {
+    id: 'bento-8',
+    area: 'card-8',
+    variant: 'compact',
+    category: 'News',
+    title: 'Supporting Local Farmers',
+    date: 'Oct 10, 2026',
+    readTime: '4 min read',
+    image: '/assets/about-paddy.jpg',
+    author: 'Sobako Community',
+    views: 179,
+    paragraphs: [
+      'Through fair farm-gate pricing and seed preservation programs, Sobako partners directly with Sri Lankan paddy growers across rural districts.',
+    ],
+    highlights: [
+      'Fair, transparent partnerships with rural farming families.',
+      'Encourages eco-friendly traditional cultivation.',
+    ],
+  },
+  {
+    id: 'bento-9',
+    area: 'card-9',
+    variant: 'compact',
+    category: 'Food',
+    title: 'A Nourishing Start to Your Day',
+    date: 'Oct 08, 2026',
+    readTime: '3 min read',
+    image: '/assets/recipe-featured-2.jpg',
+    author: 'Sobako Wellness',
+    views: 228,
+    paragraphs: [
+      'Light, hydrating, and rich in gentle herbal goodness—a warm bowl of green kola kenda wakes up digestion naturally every morning.',
+    ],
+    highlights: [
+      'Made with real Sri Lankan herbal greens.',
+      'Zero artificial green dyes or thickeners.',
+    ],
+  },
+  {
+    id: 'bento-10',
+    area: 'card-10',
+    variant: 'compact',
+    category: 'Wellness & Nutrition',
+    title: 'The Natural Goodness of Heen Bovitiya',
+    date: 'Oct 05, 2026',
+    readTime: '5 min read',
+    image: '/assets/blog-feature-1.jpg',
+    author: 'Sobako Editorial',
+    views: 263,
+    paragraphs: [
+      'Cherished in traditional Sri Lankan wellness practices for centuries, Heen Bovitiya blossoms and leaves offer natural antioxidant support.',
+    ],
+    highlights: [
+      'Authentic Sri Lankan botanical heritage.',
+      'Blended cleanly with creamy red rice.',
+    ],
+  },
+  {
+    id: 'bento-11',
+    area: 'card-11',
+    variant: 'horizontal-sm',
+    category: 'Product Stories',
+    title: 'Discover the Goodness of Heen Bovitiya Rice Porridge',
+    date: 'Oct 30, 2026',
+    readTime: '4 min read',
+    image: '/assets/blog-shelf-pouches.jpg',
+    author: 'Sobako Team',
+    views: 184,
+    paragraphs: [
+      'Now stocked across leading Sri Lankan supermarkets including Cargills, Keells, and Arpico—making daily wellness easier to pick up on every grocery run.',
+    ],
+    highlights: [
+      'Available islandwide in supermarkets and online.',
+      'Hygienically sealed for lasting freshness.',
+    ],
+  },
+  {
+    id: 'bento-12',
+    area: 'card-12',
+    variant: 'horizontal-md',
+    category: 'Food',
+    title: 'Easy Porridge Recipes for the Whole Family',
+    excerpt: 'Three quick healthy porridge ideas for your everyday routine.',
+    date: 'Oct 02, 2026',
+    readTime: '5 min read',
+    image: '/assets/recipe-featured-1.jpg',
+    author: 'Sobako Kitchen',
+    views: 242,
+    paragraphs: [
+      'Whether topped with roasted cashews and kithul treacle or served savoury with tempered onions and sea salt, Sobako porridge adapts to every craving in minutes.',
+    ],
+    highlights: [
+      'Sweet and savoury variations in under 5 minutes.',
+      'Kid-friendly creamy texture.',
+    ],
+  },
+  {
+    id: 'bento-13',
+    area: 'card-13',
+    variant: 'horizontal-lg',
+    category: 'Lifestyle & Heritage',
+    title: 'Ceylon Cinnamon and Traditional Wellness',
+    excerpt:
+      'Discover the benefits of Sri Lankan cinnamon and its place in our traditional lifestyle.',
+    date: 'Sep 28, 2026',
+    readTime: '5 min read',
+    image: '/assets/blog-curry-plate.jpg',
+    author: 'Sobako Editorial',
+    views: 294,
+    paragraphs: [
+      'True Ceylon cinnamon pairs beautifully with warm Sri Lankan rice porridges and spiced curries—adding delicate sweetness and natural aromatic warmth without refined sugar.',
+    ],
+    highlights: [
+      'Authentic Sri Lankan spice pairing.',
+      'Naturally supports balanced daily wellness.',
+    ],
+  },
+];
+
+function MetaRow({ date, readTime, light = false }) {
+  return (
+    <div className={`bp-meta-row ${light ? 'is-light' : ''}`}>
+      <span className="bp-meta-item">
+        <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
+          <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" strokeLinecap="round" />
+        </svg>
+        {date}
+      </span>
+      <span className="bp-meta-item">
+        <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="M10 6.5V10l2.4 1.5" strokeLinecap="round" />
+        </svg>
+        {readTime}
+      </span>
+    </div>
   );
-  const [currentPage, setCurrentPage] = useState(1);
+}
+
+function splitEditorialTitle(title) {
+  const words = title.trim().split(/\s+/);
+  if (words.length <= 2) {
+    return { lead: '', highlight: title };
+  }
+  return {
+    lead: `${words.slice(0, -2).join(' ')} `,
+    highlight: words.slice(-2).join(' '),
+  };
+}
+
+function ArrowCircle({ light = false }) {
+  return (
+    <span className={`bp-arrow-circle ${light ? 'is-light' : ''}`} aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+export default function BlogsPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [tallSlideIdx, setTallSlideIdx] = useState(0);
+  const [wideSlideIdx, setWideSlideIdx] = useState(0);
+  const [tallPaused, setTallPaused] = useState(false);
+  const [widePaused, setWidePaused] = useState(false);
+  const [activePost, setActivePost] = useState(null);
+  const [viewCounts, setViewCounts] = useState(() => {
+    const initial = {};
+    [...HERO_TALL_CAROUSEL, ...HERO_WIDE_CAROUSEL, ...BENTO_CARDS].forEach((p) => {
+      initial[p.id] = p.views;
+    });
+    return initial;
+  });
+
+  // Auto-cycle carousels for continuous page liveness (pauses on hover)
+  useEffect(() => {
+    if (tallPaused) return undefined;
+    const timer = setInterval(() => {
+      setTallSlideIdx((prev) => (prev + 1) % HERO_TALL_CAROUSEL.length);
+    }, 5200);
+    return () => clearInterval(timer);
+  }, [tallPaused]);
 
   useEffect(() => {
-    if (!activePost) return undefined;
+    if (widePaused) return undefined;
+    const timer = setInterval(() => {
+      setWideSlideIdx((prev) => (prev + 1) % HERO_WIDE_CAROUSEL.length);
+    }, 6400);
+    return () => clearInterval(timer);
+  }, [widePaused]);
 
+  // Modal Escape key & body scroll lock
+  useEffect(() => {
+    if (!activePost) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') setActivePost(null);
     };
-    window.addEventListener('keydown', handleKeyDown);
-
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [activePost]);
 
-  const openBlogPost = (post) => {
+  const modalDialogRef = React.useRef(null);
+
+  const allReadablePosts = useMemo(
+    () => [...HERO_TALL_CAROUSEL, ...HERO_WIDE_CAROUSEL, ...BENTO_CARDS],
+    []
+  );
+
+  const openPost = (post) => {
     setViewCounts((prev) => ({
       ...prev,
       [post.id]: (prev[post.id] || post.views) + 1,
     }));
     setActivePost(post);
+    if (modalDialogRef.current) {
+      modalDialogRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const filteredPosts = useMemo(() => {
-    if (selectedCategory === 'All' || selectedCategory === 'Food') return BLOG_POSTS;
-    return BLOG_POSTS.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+  const activeIndex = activePost
+    ? allReadablePosts.findIndex((p) => p.id === activePost.id)
+    : -1;
+  const nextPost =
+    activeIndex >= 0
+      ? allReadablePosts[(activeIndex + 1) % allReadablePosts.length]
+      : null;
+  const prevPost =
+    activeIndex >= 0
+      ? allReadablePosts[(activeIndex - 1 + allReadablePosts.length) % allReadablePosts.length]
+      : null;
 
-  const leftPosts = BLOG_POSTS.filter((p) => p.slot === 'left');
-  const centerPost1 = BLOG_POSTS.find((p) => p.slot === 'center-1');
-  const centerPost2 = BLOG_POSTS.find((p) => p.slot === 'center-2');
-  const rightPosts = BLOG_POSTS.filter((p) => p.slot === 'right');
+  const handleCardMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+    const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+    card.style.setProperty('--mx', `${x}%`);
+    card.style.setProperty('--my', `${y}%`);
+  };
 
-  const renderBlogCard = (post, variant = 'compact') => (
-    <article
-      key={post.id}
-      className={`bp-card bp-card--${variant} ${post.extendedExcerpt ? 'bp-card--extended' : ''}`}
-      onClick={() => openBlogPost(post)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openBlogPost(post);
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Read blog: ${post.title}`}
-    >
-      <div className="bp-card-media">
-        <img
-          src={post.image}
-          alt={post.title}
-          className="bp-card-img"
-          loading="lazy"
-        />
-        <span className="bp-card-badge">{post.category}</span>
-      </div>
-      <div className="bp-card-body">
-        <h3 className="bp-card-title">{post.title}</h3>
-        {post.excerptLead ? (
-          <p className="bp-card-excerpt">
-            {post.excerptLead}
-            <span className="bp-excerpt-link">{post.excerptLink}</span>
-            {post.excerptTail}
-          </p>
-        ) : (
-          <p className="bp-card-excerpt">{post.excerpt}</p>
-        )}
-      </div>
-    </article>
+  const handleCardMouseLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '50%');
+  };
+
+  const allPosts = useMemo(
+    () => [HERO_TALL_CAROUSEL[0], ...BENTO_CARDS.slice(0, 2), HERO_WIDE_CAROUSEL[0], ...BENTO_CARDS.slice(2)],
+    []
   );
+
+  const filteredPosts = useMemo(() => {
+    if (selectedCategory === 'All') return allPosts;
+    return allPosts.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory, allPosts]);
+
+  const tallPost = HERO_TALL_CAROUSEL[tallSlideIdx];
+  const widePost = HERO_WIDE_CAROUSEL[wideSlideIdx];
 
   return (
     <div className="blogs-page">
       <div className="bp-container">
-        {/* Top Heading & Category Filter Pills */}
+        {/* Centered Category Filter Pills */}
         <header className="bp-header">
-          <h1 className="bp-heading">
-            Latest <em className="bp-heading-highlight">Blogs</em>
-          </h1>
-
           <div className="bp-filter-pills" role="tablist" aria-label="Filter blogs by category">
             {BLOG_CATEGORIES.map((cat) => (
               <button
@@ -353,161 +496,178 @@ export default function BlogsPage({ onOpenProducts }) {
           </div>
         </header>
 
-        {/* Exact 3-Column Magazine Grid */}
-        {selectedCategory === 'All' || selectedCategory === 'Food' ? (
-          <div className="bp-magazine-grid">
-            {/* Left Column: 4 Compact Cards + Bottom Special Offer */}
-            <div className="bp-col-left">
-              {leftPosts.map((post) => renderBlogCard(post, 'compact'))}
+        {selectedCategory === 'All' ? (
+          <div className="bp-bento-grid">
+            {/* 1. Tall Left Feature Carousel (3 cols x 2 rows) */}
+            <article
+              key={tallPost.id}
+              className="bp-bento-card bp-area-tall bp-overlay-card"
+              onMouseEnter={() => setTallPaused(true)}
+              onMouseLeave={(e) => {
+                setTallPaused(false);
+                handleCardMouseLeave(e);
+              }}
+              onMouseMove={handleCardMouseMove}
+              onClick={() => openPost(tallPost)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openPost(tallPost);
+                }
+              }}
+            >
+              <img src={tallPost.image} alt={tallPost.title} className="bp-overlay-img" />
+              <div className="bp-overlay-scrim" aria-hidden="true" />
+              {tallPost.isNew && <span className="bp-latest-badge">Latest</span>}
 
-              <div
-                className="bp-promo-card bp-promo-card--bundle"
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpenProducts && onOpenProducts()}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    if (onOpenProducts) onOpenProducts();
-                  }
-                }}
-                aria-label="Special Offer — Shop Sobako Bundles"
-              >
-                <span className="bp-offer-ribbon">
-                  SPECIAL
-                  <br />
-                  OFFER
-                </span>
-                <div className="bp-promo-pouches bp-promo-pouches--4">
-                  <img src="/assets/pouch-cat-5.png" alt="Sobako Pack 1" className="bp-promo-pouch" />
-                  <img src="/assets/pouch-cat-3.png" alt="Sobako Pack 2" className="bp-promo-pouch is-front" />
-                  <img src="/assets/pouch-cat-2.png" alt="Sobako Pack 3" className="bp-promo-pouch is-front" />
-                  <img src="/assets/pouch-cat-1.png" alt="Sobako Pack 4" className="bp-promo-pouch" />
-                </div>
-              </div>
-            </div>
-
-            {/* Center Feature Column: Hero Story 1 + Official Promo Banner + Hero Story 2 */}
-            <div className="bp-col-center">
-              {centerPost1 && renderBlogCard(centerPost1, 'featured')}
-
-              <div
-                className="bp-inline-banner"
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpenProducts && onOpenProducts()}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    if (onOpenProducts) onOpenProducts();
-                  }
-                }}
-                aria-label="Explore Up to 15% Off Bundles"
-              >
-                <img
-                  src="/assets/products-banner-1.png"
-                  alt="Sobako Up to 15% Off Bundles with Islandwide Delivery"
-                  className="bp-inline-banner-img"
-                  loading="lazy"
-                />
-              </div>
-
-              {centerPost2 && renderBlogCard(centerPost2, 'featured')}
-            </div>
-
-            {/* Right Column: Top Special Offer (SAVE RS 500/=) + 3 Compact Cards + Pagination */}
-            <div className="bp-col-right">
-              <div
-                className="bp-promo-card bp-promo-card--save"
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpenProducts && onOpenProducts()}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    if (onOpenProducts) onOpenProducts();
-                  }
-                }}
-                aria-label="Special Offer — Save Rs 500"
-              >
-                <span className="bp-offer-ribbon">
-                  SPECIAL
-                  <br />
-                  OFFER
-                </span>
-                <span className="bp-save-badge">
-                  <svg className="bp-save-badge-bg" viewBox="0 0 100 100" aria-hidden="true">
-                    <path
-                      fill="#c81e1e"
-                      d="M50 2 L57.5 11.2 L68.8 5.6 L71.5 17.3 L84.2 16.5 L81.8 28.4 L93.6 32.5 L86.6 42.4 L95.9 50 L86.6 57.6 L93.6 67.5 L81.8 71.6 L84.2 83.5 L71.5 82.7 L68.8 94.4 L57.5 88.8 L50 98 L42.5 88.8 L31.2 94.4 L28.5 82.7 L15.8 83.5 L18.2 71.6 L6.4 67.5 L13.4 57.6 L4.1 50 L13.4 42.4 L6.4 32.5 L18.2 28.4 L15.8 16.5 L28.5 17.3 L31.2 5.6 L42.5 11.2 Z"
-                    />
-                  </svg>
-                  <span className="bp-save-badge-text">
-                    SAVE
-                    <strong>RS 500/=</strong>
-                  </span>
-                </span>
-                <div className="bp-promo-pouches">
-                  <img src="/assets/pouch-cat-2.png" alt="Sobako Herbal Tin" className="bp-promo-pouch is-front" />
-                  <img src="/assets/pouch-cat-4.png" alt="Sobako Rasam Pack" className="bp-promo-pouch is-front" />
-                </div>
-              </div>
-
-              <div className="bp-divider" aria-hidden="true" />
-
-              {rightPosts.map((post) => renderBlogCard(post, 'compact'))}
-
-              <nav className="bp-pagination" aria-label="Blog pages">
-                <button
-                  type="button"
-                  className="pp-page-arrow"
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  aria-label="Previous blog page"
-                >
-                  <svg viewBox="0 0 14 16" width="9" height="10" aria-hidden="true">
-                    <path d="M2 8L12 1.5V14.5L2 8Z" fill="currentColor" />
-                  </svg>
-                </button>
-                {[1, 2, 3].map((num) => (
+              {/* Live Carousel Dots */}
+              <div className="bp-carousel-dots" onClick={(e) => e.stopPropagation()}>
+                {HERO_TALL_CAROUSEL.map((slide, idx) => (
                   <button
-                    key={num}
+                    key={slide.id}
                     type="button"
-                    className={`pp-page-num ${currentPage === num ? 'is-active' : ''}`}
-                    onClick={() => setCurrentPage(num)}
-                  >
-                    {num}
-                  </button>
+                    className={`bp-carousel-dot ${idx === tallSlideIdx ? 'is-active' : ''}`}
+                    aria-label={`Featured story ${idx + 1}`}
+                    onClick={() => setTallSlideIdx(idx)}
+                  />
                 ))}
-                <span className="bp-page-ellipsis">…</span>
-                <button
-                  type="button"
-                  className={`pp-page-num ${currentPage === 7 ? 'is-active' : ''}`}
-                  onClick={() => setCurrentPage(7)}
+              </div>
+
+              <div className="bp-overlay-content">
+                <span className="bp-cat-badge">{tallPost.category}</span>
+                <h2 className="bp-overlay-title">{tallPost.title}</h2>
+                <p className="bp-overlay-excerpt">{tallPost.excerpt}</p>
+                <div className="bp-overlay-footer">
+                  <MetaRow date={tallPost.date} readTime={tallPost.readTime} light />
+                  <ArrowCircle light />
+                </div>
+              </div>
+            </article>
+
+            {/* 2. Wide Top-Right Heritage Carousel (4 cols x 1 row) */}
+            <article
+              key={widePost.id}
+              className="bp-bento-card bp-area-wide bp-overlay-card bp-overlay-card--wide"
+              onMouseEnter={() => setWidePaused(true)}
+              onMouseLeave={(e) => {
+                setWidePaused(false);
+                handleCardMouseLeave(e);
+              }}
+              onMouseMove={handleCardMouseMove}
+              onClick={() => openPost(widePost)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openPost(widePost);
+                }
+              }}
+            >
+              <img src={widePost.image} alt={widePost.title} className="bp-overlay-img" />
+              <div className="bp-overlay-scrim bp-overlay-scrim--wide" aria-hidden="true" />
+              {widePost.isNew && <span className="bp-latest-badge">Latest</span>}
+
+              <div className="bp-carousel-dots" onClick={(e) => e.stopPropagation()}>
+                {HERO_WIDE_CAROUSEL.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    className={`bp-carousel-dot ${idx === wideSlideIdx ? 'is-active' : ''}`}
+                    aria-label={`Heritage story ${idx + 1}`}
+                    onClick={() => setWideSlideIdx(idx)}
+                  />
+                ))}
+              </div>
+
+              <div className="bp-overlay-content">
+                <span className="bp-cat-badge">{widePost.category}</span>
+                <h2 className="bp-overlay-title bp-overlay-title--sm">{widePost.title}</h2>
+                <p className="bp-overlay-excerpt">{widePost.excerpt}</p>
+                <div className="bp-overlay-footer">
+                  <MetaRow date={widePost.date} readTime={widePost.readTime} light />
+                  <ArrowCircle light />
+                </div>
+              </div>
+            </article>
+
+            {/* 3. All 11 Bento Story Cards (Unified Full-Bleed Overlay Style, Varied Bento Sizes) */}
+            {BENTO_CARDS.map((card, idx) => {
+              const showExcerpt = Boolean(card.excerpt);
+              return (
+                <article
+                  key={card.id}
+                  className={`bp-bento-card bp-area-${card.area} bp-overlay-card bp-overlay-card--${card.variant}`}
+                  style={{ '--bp-i': idx }}
+                  onMouseMove={handleCardMouseMove}
+                  onMouseLeave={handleCardMouseLeave}
+                  onClick={() => openPost(card)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openPost(card);
+                    }
+                  }}
                 >
-                  7
-                </button>
-                <button
-                  type="button"
-                  className="pp-page-arrow is-accent"
-                  disabled={currentPage === 7}
-                  onClick={() => setCurrentPage((p) => (p === 3 ? 7 : Math.min(7, p + 1)))}
-                  aria-label="Next blog page"
-                >
-                  <svg viewBox="0 0 14 16" width="9" height="10" aria-hidden="true">
-                    <path d="M12 8L2 14.5V1.5L12 8Z" fill="currentColor" />
-                  </svg>
-                </button>
-              </nav>
-            </div>
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className={`bp-overlay-img ${card.isProductPack ? 'is-pack-img' : ''}`}
+                    loading="lazy"
+                  />
+                  <div className="bp-overlay-scrim" aria-hidden="true" />
+                  {card.isNew && <span className="bp-latest-badge">Latest</span>}
+
+                  <div className="bp-overlay-content">
+                    <span className="bp-cat-badge">{card.category}</span>
+                    <h3 className="bp-overlay-title">{card.title}</h3>
+                    {showExcerpt && <p className="bp-overlay-excerpt">{card.excerpt}</p>}
+                    <div className="bp-overlay-footer">
+                      <MetaRow date={card.date} readTime={card.readTime} light />
+                      <ArrowCircle light />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div className="bp-filtered-grid">
-            {filteredPosts.length > 0 ? (
-              filteredPosts.map((post) => renderBlogCard(post, 'compact'))
-            ) : (
-              <p className="bp-empty-category">No articles found in this category yet.</p>
-            )}
+            {filteredPosts.map((post, idx) => (
+              <article
+                key={post.id}
+                className="bp-bento-card bp-overlay-card bp-overlay-card--filtered"
+                style={{ '--bp-i': idx }}
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                onClick={() => openPost(post)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openPost(post);
+                  }
+                }}
+              >
+                <img src={post.image} alt={post.title} className="bp-overlay-img" loading="lazy" />
+                <div className="bp-overlay-scrim" aria-hidden="true" />
+                {post.isNew && <span className="bp-latest-badge">Latest</span>}
+                <div className="bp-overlay-content">
+                  <span className="bp-cat-badge">{post.category}</span>
+                  <h3 className="bp-overlay-title bp-overlay-title--sm">{post.title}</h3>
+                  {post.excerpt && <p className="bp-overlay-excerpt">{post.excerpt}</p>}
+                  <div className="bp-overlay-footer">
+                    <MetaRow date={post.date} readTime={post.readTime} light />
+                    <ArrowCircle light />
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>
@@ -521,7 +681,11 @@ export default function BlogsPage({ onOpenProducts }) {
           aria-labelledby="bp-modal-title"
           onClick={() => setActivePost(null)}
         >
-          <div className="bp-modal-dialog" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={modalDialogRef}
+            className="bp-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               className="bp-modal-close"
@@ -535,17 +699,41 @@ export default function BlogsPage({ onOpenProducts }) {
             </button>
 
             <div className="bp-modal-media">
-              <img
-                src={activePost.image}
-                alt={activePost.title}
-                className="bp-modal-img"
-              />
+              <img src={activePost.image} alt={activePost.title} className="bp-modal-img" />
             </div>
 
             <div className="bp-modal-content">
-              <h2 id="bp-modal-title" className="bp-modal-title">
-                {activePost.title}
-              </h2>
+              {/* Subtle Golden Paddy Stalk Decorative Sketch on Right */}
+              <svg
+                className="bp-modal-rice-art"
+                viewBox="0 0 180 180"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 155C65 110 112 76 168 42M46 132C42 110 48 92 60 80M66 116C64 94 72 78 86 68M88 100C88 80 96 66 112 58M112 85C114 68 122 56 136 50M54 128C74 130 90 124 102 112M78 110C98 112 112 106 124 94M102 92C120 94 134 88 144 76"
+                  stroke="#b99a64"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+                <ellipse cx="64" cy="76" rx="4" ry="8" transform="rotate(-24 64 76)" stroke="#b99a64" strokeWidth="1.3" />
+                <ellipse cx="89" cy="64" rx="4" ry="8" transform="rotate(-18 89 64)" stroke="#b99a64" strokeWidth="1.3" />
+                <ellipse cx="115" cy="54" rx="4" ry="8" transform="rotate(-14 115 54)" stroke="#b99a64" strokeWidth="1.3" />
+                <ellipse cx="105" cy="109" rx="4" ry="8" transform="rotate(36 105 109)" stroke="#b99a64" strokeWidth="1.3" />
+                <ellipse cx="127" cy="91" rx="4" ry="8" transform="rotate(34 127 91)" stroke="#b99a64" strokeWidth="1.3" />
+              </svg>
+
+              {(() => {
+                const { lead, highlight } = splitEditorialTitle(activePost.title);
+                return (
+                  <h2 id="bp-modal-title" className="bp-modal-title">
+                    {lead}
+                    <em className="bp-modal-title-highlight">{highlight}</em>
+                  </h2>
+                );
+              })()}
+              <div className="bp-modal-accent-bar" aria-hidden="true" />
 
               <div className="bp-modal-paragraphs">
                 {activePost.paragraphs.map((para, idx) => (
@@ -553,20 +741,48 @@ export default function BlogsPage({ onOpenProducts }) {
                     {para}
                   </p>
                 ))}
+                {activePost.paragraphs.length < 2 && (
+                  <>
+                    <p className="bp-modal-para">
+                      Prepared using traditional Sri Lankan methods passed down through generations,
+                      every Sobako blend keeps natural dietary fibre, trace minerals, and authentic
+                      island aroma intact—free from artificial colours or preservatives.
+                    </p>
+                    <p className="bp-modal-para">
+                      Beyond its comforting taste, incorporating heirloom grains into your daily
+                      routine supports balanced digestion, steady energy, and wholesome family
+                      wellness naturally.
+                    </p>
+                  </>
+                )}
               </div>
 
-              {activePost.highlights && activePost.highlights.length > 0 && (
-                <ol className="bp-modal-list">
-                  {activePost.highlights.map((point, idx) => (
-                    <li key={idx}>{point}</li>
-                  ))}
-                </ol>
-              )}
-
               <div className="bp-modal-footer">
-                <span className="bp-modal-date">
-                  Updated Date {activePost.updatedAt} · {activePost.author}
-                </span>
+                <div className="bp-modal-meta-left">
+                  <span className="bp-modal-meta-item">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
+                      <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" strokeLinecap="round" />
+                    </svg>
+                    {activePost.date}
+                  </span>
+                  <span className="bp-modal-meta-sep" aria-hidden="true" />
+                  <span className="bp-modal-meta-item">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <circle cx="10" cy="10" r="7" />
+                      <path d="M10 6.5V10l2.4 1.5" strokeLinecap="round" />
+                    </svg>
+                    {activePost.readTime}
+                  </span>
+                  <span className="bp-modal-meta-sep" aria-hidden="true" />
+                  <span className="bp-modal-meta-item">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <path d="M17.2 11.2 11.2 17.2a1.7 1.7 0 0 1-2.4 0L2.5 11V2.5H11l6.2 6.3a1.7 1.7 0 0 1 0 2.4z" strokeLinejoin="round" />
+                      <circle cx="6.2" cy="6.2" r="1" fill="currentColor" />
+                    </svg>
+                    {activePost.author}
+                  </span>
+                </div>
                 <span className="bp-modal-views">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
@@ -575,6 +791,50 @@ export default function BlogsPage({ onOpenProducts }) {
                   <span>{viewCounts[activePost.id] || activePost.views} views</span>
                 </span>
               </div>
+
+              {/* Symmetric Editorial Previous / Next Article Navigation */}
+              {nextPost && prevPost && (
+                <nav className="bp-modal-next-bar" aria-label="Article navigation">
+                  <button
+                    type="button"
+                    className="bp-modal-nav-card bp-modal-nav-card--prev"
+                    onClick={() => openPost(prevPost)}
+                    aria-label={`Previous article: ${prevPost.title}`}
+                  >
+                    <span className="bp-modal-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M15.5 10H4.5M4.5 10L9 5.5M4.5 10L9 14.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <div className="bp-modal-nav-meta">
+                      <span className="bp-modal-nav-label">Previous Article</span>
+                      <span className="bp-modal-nav-title">{prevPost.title}</span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="bp-modal-nav-card bp-modal-nav-card--next"
+                    onClick={() => openPost(nextPost)}
+                    aria-label={`View next article: ${nextPost.title}`}
+                  >
+                    <img
+                      src={nextPost.image}
+                      alt={nextPost.title}
+                      className="bp-modal-nav-thumb"
+                    />
+                    <div className="bp-modal-nav-meta">
+                      <span className="bp-modal-nav-label is-accent">View Next</span>
+                      <span className="bp-modal-nav-title">{nextPost.title}</span>
+                    </div>
+                    <span className="bp-modal-nav-icon is-accent" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </button>
+                </nav>
+              )}
             </div>
           </div>
         </div>
@@ -582,4 +842,3 @@ export default function BlogsPage({ onOpenProducts }) {
     </div>
   );
 }
-

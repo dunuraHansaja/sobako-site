@@ -36,7 +36,7 @@ const RECIPES = [
   },
 ];
 
-export default function RecipesSection() {
+export default function RecipesSection({ onOpenRecipes }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [shimmerKey, setShimmerKey] = useState(0);
@@ -94,7 +94,16 @@ export default function RecipesSection() {
 
               {/* Bottom-Center Green 'More Recipes ->' CTA Button */}
               <div className="recipes-cta-overlay">
-                <a href="#more-recipes" className="btn-more-recipes">
+                <a
+                  href="#recipes-page"
+                  className="btn-more-recipes"
+                  onClick={(e) => {
+                    if (onOpenRecipes) {
+                      e.preventDefault();
+                      onOpenRecipes();
+                    }
+                  }}
+                >
                   <span>More Recipes</span>
                   <svg
                     className="arrow-icon"

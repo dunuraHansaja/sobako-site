@@ -8,12 +8,14 @@ import RecipesSection from './components/RecipesSection.jsx';
 import TestimonialsSection from './components/TestimonialsSection.jsx';
 import AvailabilitySection from './components/AvailabilitySection.jsx';
 import ProductsPage from './components/ProductsPage.jsx';
+import RecipesPage from './components/RecipesPage.jsx';
 import BlogsPage from './components/BlogsPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
 import Footer from './components/Footer.jsx';
 
 function getPageFromHash() {
   if (window.location.hash === '#products-page') return 'products';
+  if (window.location.hash === '#recipes-page') return 'recipes';
   if (window.location.hash === '#blogs-page') return 'blogs';
   if (window.location.hash === '#contact-page') return 'contact';
   return 'home';
@@ -37,7 +39,7 @@ export default function App() {
 
   const navigateTo = useCallback(
     (page, sectionId = null) => {
-      if (page === 'products' || page === 'blogs' || page === 'contact') {
+      if (page === 'products' || page === 'recipes' || page === 'blogs' || page === 'contact') {
         const targetHash = `#${page}-page`;
         setCurrentPage(page);
         if (window.location.hash !== targetHash) {
@@ -77,6 +79,8 @@ export default function App() {
       <main>
         {currentPage === 'products' ? (
           <ProductsPage />
+        ) : currentPage === 'recipes' ? (
+          <RecipesPage onOpenProducts={() => navigateTo('products')} />
         ) : currentPage === 'blogs' ? (
           <BlogsPage onOpenProducts={() => navigateTo('products')} />
         ) : currentPage === 'contact' ? (
@@ -86,7 +90,7 @@ export default function App() {
             <Hero onOpenProducts={() => navigateTo('products')} />
             <AboutSection />
             <ProductsSection onOpenProducts={() => navigateTo('products')} />
-            <RecipesSection />
+            <RecipesSection onOpenRecipes={() => navigateTo('recipes')} />
             <TestimonialsSection onOpenContact={() => navigateTo('contact')} />
             <AvailabilitySection onOpenProducts={() => navigateTo('products')} />
           </>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 
 const NAV_ITEMS = [
   { label: 'Products', page: 'products', section: null, href: '#products-page' },
-  { label: 'Recipes', page: 'home', section: 'recipes', href: '#recipes' },
+  { label: 'Recipes', page: 'recipes', section: null, href: '#recipes-page' },
   { label: 'B2B', page: 'home', section: 'availability', href: '#b2b' },
   { label: 'Blogs', page: 'blogs', section: null, href: '#blogs-page' },
   { label: 'About Us', page: 'home', section: 'about', href: '#about' },
@@ -86,6 +86,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
           {NAV_ITEMS.map((item) => {
             const isActive =
               (item.page === 'products' && currentPage === 'products') ||
+              (item.page === 'recipes' && currentPage === 'recipes') ||
               (item.page === 'blogs' && currentPage === 'blogs') ||
               (item.page === 'contact' && currentPage === 'contact');
             return (

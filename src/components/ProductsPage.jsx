@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import ProductDetailView from './ProductDetailView.jsx';
 
 const ALL_PRODUCTS = [
   {
@@ -264,6 +265,7 @@ export default function ProductsPage() {
   // Interactive wishlist & cart states
   const [wishlistIds, setWishlistIds] = useState([]);
   const [cartFeedbackId, setCartFeedbackId] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   // Scroll-reveal for snacking banner
   const [snackingVisible, setSnackingVisible] = useState(false);
@@ -384,6 +386,22 @@ export default function ProductsPage() {
     card.style.setProperty('--mx', '50%');
     card.style.setProperty('--my', '40%');
   };
+
+  if (selectedProduct) {
+    return (
+      <ProductDetailView
+        product={selectedProduct}
+        allProducts={ALL_PRODUCTS}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={toggleWishlist}
+        onSelectProduct={(prod) => setSelectedProduct(prod)}
+        onBackToProducts={() => {
+          setSelectedProduct(null);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    );
+  }
 
   return (
     <div className="products-page">
@@ -736,7 +754,8 @@ export default function ProductsPage() {
                       <article
                         key={product.id}
                         className="pp-product-card"
-                        style={{ animationDelay: `${idx * 55}ms` }}
+                        style={{ '--card-i': idx, animationDelay: `${idx * 55}ms`, cursor: 'pointer' }}
+                        onClick={() => setSelectedProduct(product)}
                         onMouseMove={handleCardMouseMove}
                         onMouseLeave={handleCardMouseLeave}
                       >
@@ -784,7 +803,10 @@ export default function ProductsPage() {
                               <button
                                 type="button"
                                 className={`pp-icon-action ${isWishlisted ? 'is-wishlisted' : ''}`}
-                                onClick={() => toggleWishlist(product.id)}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleWishlist(product.id);
+                                }}
                                 aria-label="Toggle wishlist"
                                 title="Wishlist"
                               >
@@ -808,7 +830,10 @@ export default function ProductsPage() {
                               <button
                                 type="button"
                                 className={`pp-icon-action ${isAdded ? 'is-added' : ''}`}
-                                onClick={() => handleAddToCart(product.id)}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleAddToCart(product.id);
+                                }}
                                 aria-label="Add to cart"
                                 title="Add to cart"
                               >

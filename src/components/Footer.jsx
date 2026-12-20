@@ -199,6 +199,9 @@ export default function Footer({ onNavigate }) {
                           if (item.label === 'Products') {
                             e.preventDefault();
                             onNavigate('products');
+                          } else if (item.label === 'Recipes') {
+                            e.preventDefault();
+                            onNavigate('recipes');
                           } else if (item.label === 'Contact Us') {
                             e.preventDefault();
                             onNavigate('contact');
