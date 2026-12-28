@@ -12,7 +12,23 @@ import RecipesPage from './components/RecipesPage.jsx';
 import BlogsPage from './components/BlogsPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
 import B2BPage from './components/B2BPage.jsx';
+import AboutPage from './components/AboutPage.jsx';
+import CartPage from './components/CartPage.jsx';
+import CheckoutPage from './components/CheckoutPage.jsx';
 import Footer from './components/Footer.jsx';
+
+const INITIAL_CART = [
+  {
+    id: 'p-1',
+    title: 'Rice Mix Porridge Sri Lanka',
+    subtitle: 'Nutritious Rice Blend',
+    category: 'Porridge',
+    meta: '200g | 10 servings',
+    price: 495,
+    image: '/assets/pouch-cat-2.png',
+    qty: 1,
+  },
+];
 
 function getPageFromHash() {
   if (window.location.hash === '#products-page') return 'products';
@@ -20,11 +36,18 @@ function getPageFromHash() {
   if (window.location.hash === '#blogs-page') return 'blogs';
   if (window.location.hash === '#contact-page') return 'contact';
   if (window.location.hash === '#b2b-page') return 'b2b';
+  if (window.location.hash === '#about-page') return 'about';
+  if (window.location.hash === '#cart-page') return 'cart';
+  if (window.location.hash === '#checkout-page') return 'checkout';
   return 'home';
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const [cartItems, setCartItems] = useState(INITIAL_CART);
+  const [buyNowItem, setBuyNowItem] = useState(null);
+
+  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
   // Keep browser Back/Forward buttons synced with page state
   useEffect(() => {
@@ -41,7 +64,16 @@ export default function App() {
 
   const navigateTo = useCallback(
     (page, sectionId = null) => {
-      if (page === 'products' || page === 'recipes' || page === 'blogs' || page === 'contact' || page === 'b2b') {
+      if (
+        page === 'products' ||
+        page === 'recipes' ||
+        page === 'blogs' ||
+        page === 'contact' ||
+        page === 'b2b' ||
+        page === 'about' ||
+        page === 'cart' ||
+        page === 'checkout'
+      ) {
         const targetHash = `#${page}-page`;
         setCurrentPage(page);
         if (window.location.hash !== targetHash) {
@@ -74,13 +106,84 @@ export default function App() {
     [currentPage]
   );
 
+  const handleAddToCartAndOpen = useCallback(
+    (product, qty = 1, openCart = true) => {
+      setCartItems((prev) => {
+        const existing = prev.find((i) => i.id === product.id);
+        if (existing) {
+          return prev.map((i) =>
+            i.id === product.id ? { ...i, qty: i.qty + qty } : i
+          );
+        }
+        return [
+          ...prev,
+          {
+            id: product.id,
+            title: product.title,
+            subtitle: product.subtitle || '',
+            category: product.category || '',
+            meta: product.meta || '200g | 10 servings',
+            price: product.price,
+            image: product.image,
+            qty,
+          },
+        ];
+      });
+      setBuyNowItem(null);
+      if (openCart) navigateTo('cart');
+    },
+    [navigateTo]
+  );
+
+  const handleBuyNow = useCallback(
+    (product, qty = 1) => {
+      setBuyNowItem({
+        id: product.id,
+        title: product.title,
+        subtitle: product.subtitle || '',
+        category: product.category || '',
+        meta: product.meta || '200g | 10 servings',
+        price: product.price,
+        image: product.image,
+        qty,
+      });
+      navigateTo('checkout');
+    },
+    [navigateTo]
+  );
+
+  const handleUpdateCartQty = useCallback((id, nextQty) => {
+    if (nextQty <= 0) {
+      setCartItems((prev) => prev.filter((i) => i.id !== id));
+    } else {
+      setCartItems((prev) =>
+        prev.map((i) => (i.id === id ? { ...i, qty: nextQty } : i))
+      );
+    }
+  }, []);
+
+  const handleRemoveCartItem = useCallback((id) => {
+    setCartItems((prev) => prev.filter((i) => i.id !== id));
+  }, []);
+
+  const handleOrderComplete = useCallback(() => {
+    if (buyNowItem) {
+      setBuyNowItem(null);
+    } else {
+      setCartItems([]);
+    }
+  }, [buyNowItem]);
+
   return (
     <div className="page-wrapper">
       <LoadingScreen />
-      <Navbar currentPage={currentPage} onNavigate={navigateTo} />
+      <Navbar currentPage={currentPage} onNavigate={navigateTo} cartCount={cartCount} />
       <main>
         {currentPage === 'products' ? (
-          <ProductsPage />
+          <ProductsPage
+            onAddToCart={handleAddToCartAndOpen}
+            onBuyNow={handleBuyNow}
+          />
         ) : currentPage === 'recipes' ? (
           <RecipesPage onOpenProducts={() => navigateTo('products')} />
         ) : currentPage === 'blogs' ? (
@@ -89,6 +192,32 @@ export default function App() {
           <ContactPage />
         ) : currentPage === 'b2b' ? (
           <B2BPage />
+        ) : currentPage === 'about' ? (
+          <AboutPage
+            onOpenProducts={() => navigateTo('products')}
+            onOpenContact={() => navigateTo('contact')}
+          />
+        ) : currentPage === 'cart' ? (
+          <CartPage
+            cartItems={cartItems}
+            onUpdateQty={handleUpdateCartQty}
+            onRemoveItem={handleRemoveCartItem}
+            onProceedToCheckout={() => {
+              setBuyNowItem(null);
+              navigateTo('checkout');
+            }}
+            onContinueShopping={() => navigateTo('products')}
+          />
+        ) : currentPage === 'checkout' ? (
+          <CheckoutPage
+            items={buyNowItem ? [buyNowItem] : cartItems}
+            onBackToCart={() => {
+              setBuyNowItem(null);
+              navigateTo('cart');
+            }}
+            onContinueShopping={() => navigateTo('products')}
+            onOrderComplete={handleOrderComplete}
+          />
         ) : (
           <>
             <Hero onOpenProducts={() => navigateTo('products')} />

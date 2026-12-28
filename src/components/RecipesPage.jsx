@@ -495,6 +495,11 @@ export default function RecipesPage({ onOpenProducts }) {
                         className="rp-recipe-thumb"
                         loading="lazy"
                       />
+                      <span className="rp-thumb-play-badge" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                          <path d="M6.5 4.8l9.2 5.2-9.2 5.2V4.8z" />
+                        </svg>
+                      </span>
                     </div>
 
                     <div className="rp-recipe-body">
@@ -563,8 +568,22 @@ export default function RecipesPage({ onOpenProducts }) {
               </svg>
             </button>
 
-            <div className="bp-modal-media">
-              <img src={activeRecipe.image} alt={activeRecipe.title} className="bp-modal-img" />
+            <div className="rp-modal-video-wrap">
+              <video
+                key={activeRecipe.id}
+                className="rp-modal-video"
+                src={
+                  activeRecipe.videoUrl ||
+                  'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+                }
+                poster={activeRecipe.image}
+                controls
+                autoPlay
+                playsInline
+              >
+                Your browser does not support video playback.
+              </video>
+              <span className="rp-video-live-pill">▶ Recipe Video</span>
             </div>
 
             <div className="bp-modal-content">

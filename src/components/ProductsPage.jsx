@@ -239,7 +239,7 @@ const BANNER_SLIDES = [
 
 const ITEMS_PER_PAGE = 9;
 
-export default function ProductsPage() {
+export default function ProductsPage({ onAddToCart, onBuyNow }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -395,6 +395,8 @@ export default function ProductsPage() {
         wishlistIds={wishlistIds}
         onToggleWishlist={toggleWishlist}
         onSelectProduct={(prod) => setSelectedProduct(prod)}
+        onAddToCart={onAddToCart}
+        onBuyNow={onBuyNow}
         onBackToProducts={() => {
           setSelectedProduct(null);
           window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -5,11 +5,11 @@ const NAV_ITEMS = [
   { label: 'Recipes', page: 'recipes', section: null, href: '#recipes-page' },
   { label: 'B2B', page: 'b2b', section: null, href: '#b2b-page' },
   { label: 'Blogs', page: 'blogs', section: null, href: '#blogs-page' },
-  { label: 'About Us', page: 'home', section: 'about', href: '#about' },
+  { label: 'About Us', page: 'about', section: null, href: '#about-page' },
   { label: 'Contact Us', page: 'contact', section: null, href: '#contact-page' },
 ];
 
-export default function Navbar({ currentPage = 'home', onNavigate }) {
+export default function Navbar({ currentPage = 'home', onNavigate, cartCount = 0 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -89,7 +89,8 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
               (item.page === 'recipes' && currentPage === 'recipes') ||
               (item.page === 'blogs' && currentPage === 'blogs') ||
               (item.page === 'contact' && currentPage === 'contact') ||
-              (item.page === 'b2b' && currentPage === 'b2b');
+              (item.page === 'b2b' && currentPage === 'b2b') ||
+              (item.page === 'about' && currentPage === 'about');
             return (
               <a
                 key={item.label}
@@ -111,10 +112,17 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             </svg>
           </button>
 
-          <button className="icon-btn" aria-label="Shopping Cart" title="Cart" type="button">
+          <button
+            className={`icon-btn nav-cart-btn ${currentPage === 'cart' ? 'is-active' : ''}`}
+            aria-label={`Shopping Cart (${cartCount} items)`}
+            title="Cart"
+            type="button"
+            onClick={() => onNavigate && onNavigate('cart')}
+          >
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
               <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 3c0 .55.45 1 1 1h1l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h11c.55 0 1-.45 1-1s-.45-1-1-1H7l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20.01 4H5.21l-.67-1.43a.993.993 0 0 0-.9-.57H2c-.55 0-1 .45-1 1zm16 15c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
             </svg>
+            {cartCount > 0 && <span className="nav-cart-badge">{cartCount}</span>}
           </button>
 
           <button className="icon-btn" aria-label="User Account" title="Account" type="button">

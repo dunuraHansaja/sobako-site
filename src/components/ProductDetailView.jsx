@@ -30,19 +30,31 @@ const SAMPLE_REVIEWS = [
   },
 ];
 
+const INFO_TABS = [
+  { id: 'description', label: 'Product Description' },
+  { id: 'nutrition', label: 'Nutritional Information' },
+  { id: 'how-to-use', label: 'How to Use' },
+  { id: 'ingredients', label: 'Ingredients' },
+];
+
 export default function ProductDetailView({
   product,
   allProducts,
   wishlistIds,
   onToggleWishlist,
   onSelectProduct,
+  onAddToCart,
+  onBuyNow,
   onBackToProducts,
 }) {
   const [qty, setQty] = useState(1);
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
+  const [slideDir, setSlideDir] = useState('next');
+  const [activeInfoTab, setActiveInfoTab] = useState('description');
   const [addedToCart, setAddedToCart] = useState(false);
-  const [relatedQtys, setRelatedQtys] = useState({});
+  const [buyNowFeedback, setBuyNowFeedback] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [relatedAddedId, setRelatedAddedId] = useState(null);
-  // Match reference Image 1 & 3: 4th accordion ('1k+ Reviews') open by default
   const [openAccordionId, setOpenAccordionId] = useState('reviews');
   const [reviewPage, setReviewPage] = useState(1);
   const [reviewVotes, setReviewVotes] = useState({});
@@ -52,10 +64,37 @@ export default function ProductDetailView({
   const accordionsRef = useRef(null);
   const bannerRef = useRef(null);
 
-  // Reset quantity & scroll cleanly when switching products
+  const galleryImages = [
+    {
+      src: '/assets/pouch-detail-hd.png',
+      alt: `${product.title} — Front Pack`,
+      isPouch: true,
+    },
+    {
+      src: '/assets/pouch-detail-back.png',
+      alt: `${product.title} — Nutrition & Back Pack`,
+      isPouch: true,
+    },
+    {
+      src: '/assets/recipe-featured-1.jpg',
+      alt: `${product.title} — Prepared Bowl`,
+      isPouch: false,
+    },
+    {
+      src: '/assets/blog-rice-bowls.jpg',
+      alt: `${product.title} — Traditional Sri Lankan Grains`,
+      isPouch: false,
+    },
+  ];
+
+  // Reset state & scroll cleanly when switching products
   useEffect(() => {
     setQty(1);
+    setActiveImgIdx(0);
+    setActiveInfoTab('description');
     setAddedToCart(false);
+    setBuyNowFeedback(false);
+    setShareCopied(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [product.id]);
 
@@ -69,58 +108,99 @@ export default function ProductDetailView({
             if (entry.isIntersecting) setter(true);
           });
         },
-        { threshold: 0.14 }
+        { threshold: 0.1 }
       );
       obs.observe(ref.current);
       return obs;
     };
-    const obs1 = observe(accordionsRef, setAccordionsVisible);
-    const obs2 = observe(bannerRef, setBannerVisible);
+    const o1 = observe(accordionsRef, setAccordionsVisible);
+    const o2 = observe(bannerRef, setBannerVisible);
     return () => {
-      if (obs1) obs1.disconnect();
-      if (obs2) obs2.disconnect();
+      if (o1) o1.disconnect();
+      if (o2) o2.disconnect();
     };
-  }, []);
+  }, [product.id]);
 
   const isWishlisted = wishlistIds.includes(product.id);
   const installment = (product.price / 3).toFixed(2);
-  const stockCount = product.stock || 594;
-
-  // Build 5 related products (excluding current product)
+  const stockCount = 594;
   const relatedProducts = allProducts.filter((p) => p.id !== product.id).slice(0, 5);
+  const activeGalleryItem = galleryImages[activeImgIdx] || galleryImages[0];
+
+  const handlePrevImg = () => {
+    setSlideDir('prev');
+    setActiveImgIdx((prev) => (prev <= 0 ? galleryImages.length - 1 : prev - 1));
+  };
+  const handleNextImg = () => {
+    setSlideDir('next');
+    setActiveImgIdx((prev) => (prev >= galleryImages.length - 1 ? 0 : prev + 1));
+  };
+  const handleSelectImg = (idx) => {
+    if (idx === activeImgIdx) return;
+    setSlideDir(idx > activeImgIdx ? 'next' : 'prev');
+    setActiveImgIdx(idx);
+  };
+
+  const handleStageMouseMove = (e) => {
+    const stage = e.currentTarget;
+    const rect = stage.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rx = ((0.5 - y) * 11).toFixed(2);
+    const ry = ((x - 0.5) * 13).toFixed(2);
+    const px = ((0.5 - x) * 14).toFixed(1);
+    const py = ((0.5 - y) * 14).toFixed(1);
+    stage.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+    stage.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+    stage.style.setProperty('--grx', `${rx}deg`);
+    stage.style.setProperty('--gry', `${ry}deg`);
+    stage.style.setProperty('--gpx', `${px}px`);
+    stage.style.setProperty('--gpy', `${py}px`);
+  };
+
+  const handleStageMouseLeave = (e) => {
+    const stage = e.currentTarget;
+    stage.style.setProperty('--gx', '50%');
+    stage.style.setProperty('--gy', '50%');
+    stage.style.setProperty('--grx', '0deg');
+    stage.style.setProperty('--gry', '0deg');
+    stage.style.setProperty('--gpx', '0px');
+    stage.style.setProperty('--gpy', '0px');
+  };
 
   const handleMainAddToCart = () => {
     setAddedToCart(true);
-    setTimeout(() => setAddedToCart(false), 1400);
+    if (onAddToCart) {
+      onAddToCart(product, qty, true);
+    } else {
+      setTimeout(() => setAddedToCart(false), 1800);
+    }
   };
 
-  const getRelatedQty = (id) => relatedQtys[id] || 1;
-  const updateRelatedQty = (id, delta) => {
-    setRelatedQtys((prev) => ({
-      ...prev,
-      [id]: Math.max(1, (prev[id] || 1) + delta),
-    }));
+  const handleBuyNow = () => {
+    setBuyNowFeedback(true);
+    if (onBuyNow) {
+      onBuyNow(product, qty);
+    } else {
+      setTimeout(() => setBuyNowFeedback(false), 1800);
+    }
+  };
+
+  const handleShare = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+    }
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 2000);
   };
 
   const handleRelatedAddToCart = (id) => {
     setRelatedAddedId(id);
-    setTimeout(() => {
-      setRelatedAddedId((curr) => (curr === id ? null : curr));
-    }, 1200);
-  };
-
-  const toggleAccordion = (id) => {
-    setOpenAccordionId((prev) => (prev === id ? null : id));
-  };
-
-  const jumpToReviews = (e) => {
-    e.preventDefault();
-    setOpenAccordionId('reviews');
-    setTimeout(() => {
-      if (accordionsRef.current) {
-        accordionsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
+    const relProd = allProducts.find((p) => p.id === id);
+    if (relProd && onAddToCart) {
+      onAddToCart(relProd, 1, false);
+    }
+    setTimeout(() => setRelatedAddedId(null), 1500);
   };
 
   const handleVote = (reviewId, type) => {
@@ -130,22 +210,32 @@ export default function ProductDetailView({
     }));
   };
 
-  const accordionItems = [
+  const jumpToReviews = (e) => {
+    e.preventDefault();
+    setOpenAccordionId('reviews');
+    setTimeout(() => {
+      const el = document.getElementById('pd-reviews-anchor');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const accordions = [
     {
       id: 'about',
       title: `About Sobako ${product.title}`,
       content: (
         <div className="pd-acc-rich">
           <p>
-            Sobako {product.title} is crafted from carefully selected Sri Lankan heirloom grains
-            harvested by partner farming communities. Unpolished and gently processed to preserve
-            natural bran fiber, essential minerals, and authentic island aroma, every pack is
-            100% free from artificial preservatives, colours, or additives.
+            Sobako {product.title} is carefully sourced from partner smallholder paddy farms
+            across Sri Lanka, preserving heirloom grain purity, rich natural bran fibre, and
+            traditional aromatic depth. Every batch is cleaned, gently milled, and packed
+            without artificial preservatives or additives.
           </p>
           <ul className="pd-acc-bullets">
-            <li>100% Sri Lankan traditional heritage grain sourcing</li>
-            <li>Certified under ISO 22000:2018, HACCP, USDA Organic &amp; JAS Organic</li>
-            <li>Pack Size: {product.meta} · Naturally Gluten-Free</li>
+            <li>100% authentic Sri Lankan heritage grain &amp; botanicals</li>
+            <li>No artificial flavours, colours, or chemical preservatives</li>
+            <li>ISO 22000, HACCP, USDA Organic &amp; FDA certified production</li>
+            <li>Naturally nutritious and ideal for wholesome daily family meals</li>
           </ul>
         </div>
       ),
@@ -204,10 +294,10 @@ export default function ProductDetailView({
   return (
     <div className="product-detail-page">
       {/* ====================================================================
-          1. Top Split Showcase: Sticky Left Product Image + Scrolling Right Info
+          1. 3-Column Buy Page Stage (Gallery + Buy Box + Right Trust/Related Rail)
           ==================================================================== */}
-      <section className="pd-hero-section" aria-label={product.title}>
-        <div className="pd-container">
+      <section className="pd-hero-section pd-buy-section" aria-label={product.title}>
+        <div className="pd-buy-container">
           <button
             type="button"
             className="pd-back-link"
@@ -219,221 +309,463 @@ export default function ProductDetailView({
             <span>Back to Products</span>
           </button>
 
-          <div className="pd-hero-grid">
-            {/* Left Column: Static / Sticky Product Image */}
-            <div className="pd-sticky-media">
-              <div key={product.id} className="pd-media-stage">
-                <div className="pd-media-glow" aria-hidden="true" />
-                <img
-                  src="/assets/pouch-detail-hd.png"
-                  alt={product.title}
-                  className="pd-main-img"
-                />
+          <div className="pd-buy-shell">
+            {/* LEFT + CENTER MAIN ZONE */}
+            <div className="pd-buy-main">
+              <div className="pd-buy-top-grid">
+                {/* 1. Gallery Column (Vertical Thumbnails + Main Rounded Frame) */}
+                <div className="pd-gallery-wrap">
+                  <div className="pd-thumbs-rail" aria-label="Product gallery thumbnails">
+                    <button
+                      type="button"
+                      className="pd-thumb-nav"
+                      onClick={handlePrevImg}
+                      aria-label="Previous image"
+                    >
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M4 10l4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+
+                    <div className="pd-thumbs-list">
+                      {galleryImages.map((img, idx) => (
+                        <button
+                          key={img.src}
+                          type="button"
+                          className={`pd-thumb-btn ${activeImgIdx === idx ? 'is-active' : ''}`}
+                          style={{ '--th-i': idx }}
+                          onClick={() => handleSelectImg(idx)}
+                          aria-label={`View image ${idx + 1}`}
+                        >
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            className={`pd-thumb-img ${img.isPouch ? 'is-pouch' : ''}`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="pd-thumb-nav"
+                      onClick={handleNextImg}
+                      aria-label="Next image"
+                    >
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div
+                    className={`pd-gallery-stage ${activeGalleryItem.isPouch ? 'is-pouch-stage' : 'is-photo-stage'}`}
+                    onMouseMove={handleStageMouseMove}
+                    onMouseLeave={handleStageMouseLeave}
+                  >
+                    {activeGalleryItem.isPouch && (
+                      <div className="pd-gallery-pouch-backdrop" aria-hidden="true" />
+                    )}
+                    <div className="pd-gallery-spotlight" aria-hidden="true" />
+                    <img
+                      key={`${activeGalleryItem.src}-${activeImgIdx}`}
+                      src={activeGalleryItem.src}
+                      alt={activeGalleryItem.alt}
+                      className={`pd-gallery-main-img ${activeGalleryItem.isPouch ? 'is-pouch' : 'is-photo'} dir-${slideDir}`}
+                    />
+                    <span className="pd-gallery-counter" aria-hidden="true">
+                      {activeImgIdx + 1} / {galleryImages.length}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 2. Center Product Info & Buy Box */}
+                <div key={`info-${product.id}`} className="pd-buy-col">
+                  <a
+                    href="#pd-reviews-anchor"
+                    className="pd-buyers-link"
+                    onClick={jumpToReviews}
+                  >
+                    20k+ Buyers | 1k+ Reviews
+                  </a>
+
+                  <h1 className="pd-buy-title">
+                    <span>{product.title}</span>
+                    <span>Sri Lanka – {product.subtitle}</span>
+                  </h1>
+
+                  <p className="pd-buy-desc">
+                    Sobako {product.title} is a premium Sri Lankan traditional rice blend,
+                    naturally nutritious and perfect for family meals, offering the authentic
+                    aroma and flavor of heritage grains.
+                  </p>
+
+                  {/* Rating + Ask a Question */}
+                  <div className="pd-rating-row">
+                    <button
+                      type="button"
+                      className="pd-rating-trigger"
+                      onClick={jumpToReviews}
+                    >
+                      <strong className="pd-rating-score">4.8</strong>
+                      <span className="pd-rating-stars" aria-label="4.8 out of 5 stars">
+                        ★★★★★
+                      </span>
+                      <span className="pd-rating-count">(1,042 Reviews)</span>
+                    </button>
+                    <span className="pd-rating-sep" aria-hidden="true">|</span>
+                    <button
+                      type="button"
+                      className="pd-ask-btn"
+                      onClick={jumpToReviews}
+                    >
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                        <path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h8a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 14 14H8l-4 3v-3.5A2.5 2.5 0 0 1 3.5 11.5v-6z" strokeLinejoin="round" />
+                      </svg>
+                      <span>Ask a Question</span>
+                    </button>
+                  </div>
+
+                  {/* Bold Green Price + Mintpay */}
+                  <div className="pd-buy-price-block">
+                    <div className="pd-buy-price">LKR {product.price.toFixed(2)}</div>
+                    <div className="pd-price-installment">
+                      3 X Rs. {installment} with{' '}
+                      <strong className="pd-mintpay-green">mintpay</strong>
+                    </div>
+                  </div>
+
+                  {/* In Stock Badge */}
+                  <div className="pd-stock-badge">
+                    <span className="pd-stock-check" aria-hidden="true">✓</span>
+                    <span>{stockCount} in stock</span>
+                  </div>
+
+                  {/* Quantity + Outlined Add to Cart + Solid Buy Now */}
+                  <div className="pd-buy-actions">
+                    <div className="pd-qty-stepper pd-buy-stepper" aria-label="Quantity selector">
+                      <button
+                        type="button"
+                        className="pd-qty-btn"
+                        onClick={() => setQty((q) => Math.max(1, q - 1))}
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+                      <span className="pd-qty-value">{qty}</span>
+                      <button
+                        type="button"
+                        className="pd-qty-btn"
+                        onClick={() => setQty((q) => q + 1)}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      className={`pd-outline-cart-btn ${addedToCart ? 'is-added' : ''}`}
+                      onClick={handleMainAddToCart}
+                    >
+                      {addedToCart ? (
+                        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-7.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                          <path d="M3 4h2.5l2.2 10.2h10.6l2-7.2H6.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <circle cx="9.2" cy="18.5" r="1.4" fill="currentColor" stroke="none" />
+                          <circle cx="17.2" cy="18.5" r="1.4" fill="currentColor" stroke="none" />
+                        </svg>
+                      )}
+                      <span>{addedToCart ? 'Added' : 'Add to Cart'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`pd-solid-buy-btn ${buyNowFeedback ? 'is-active' : ''}`}
+                      onClick={handleBuyNow}
+                    >
+                      <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                        <path d="M11.2 1.8L4 11h5l-1.2 7.2L16 9h-5l.2-7.2z" />
+                      </svg>
+                      <span>{buyNowFeedback ? 'Processing…' : 'Buy Now'}</span>
+                    </button>
+                  </div>
+
+                  {/* Wishlist & Share Row */}
+                  <div className="pd-buy-utils">
+                    <button
+                      type="button"
+                      className={`pd-wishlist-btn pd-util-btn ${isWishlisted ? 'is-wishlisted' : ''}`}
+                      onClick={() => onToggleWishlist(product.id)}
+                      aria-label="Toggle wishlist"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill={isWishlisted ? 'currentColor' : 'none'}
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                      >
+                        <path
+                          d="M12 20.5C12 20.5 3.5 14.8 3.5 8.6C3.5 5.8 5.7 3.6 8.4 3.6C10.1 3.6 11.4 4.5 12 5.7C12.6 4.5 13.9 3.6 15.6 3.6C18.3 3.6 20.5 5.8 20.5 8.6C20.5 14.8 12 20.5 12 20.5Z"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>Wishlist</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="pd-util-btn pd-share-btn"
+                      onClick={handleShare}
+                      aria-label="Share product"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.6" />
+                        <circle cx="6" cy="12" r="2.6" />
+                        <circle cx="18" cy="19" r="2.6" />
+                        <path d="M8.3 10.8l7.4-4.6M8.3 13.2l7.4 4.6" strokeLinecap="round" />
+                      </svg>
+                      <span>{shareCopied ? 'Link Copied' : 'Share'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. Horizontal Info Tabs + Active Tab Card */}
+              <div className="pd-info-tabs-section">
+                <div className="pd-info-tabs" role="tablist" aria-label="Product specifications">
+                  {INFO_TABS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeInfoTab === tab.id}
+                      className={`pd-info-tab-btn ${activeInfoTab === tab.id ? 'is-active' : ''}`}
+                      onClick={() => setActiveInfoTab(tab.id)}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="pd-tab-panel-card" role="tabpanel">
+                  <div className="pd-tab-panel-copy">
+                    {activeInfoTab === 'description' && (
+                      <>
+                        <h2 className="pd-tab-panel-heading">Product Description</h2>
+                        <p className="pd-tab-panel-text">
+                          A wholesome rice-based porridge blend made from carefully selected
+                          Sri Lankan grains. Nourishing, naturally flavourful, and easy to
+                          prepare — a perfect choice for a healthy and satisfying meal for the
+                          whole family.
+                        </p>
+                      </>
+                    )}
+
+                    {activeInfoTab === 'nutrition' && (
+                      <>
+                        <h2 className="pd-tab-panel-heading">Nutritional Information</h2>
+                        <div className="pd-tab-nutrition-grid">
+                          <div><span>Energy</span><strong>76 kcal / serving</strong></div>
+                          <div><span>Protein</span><strong>1.4 g</strong></div>
+                          <div><span>Carbohydrate</span><strong>16.2 g</strong></div>
+                          <div><span>Dietary Fibre</span><strong>0.6 g</strong></div>
+                        </div>
+                      </>
+                    )}
+
+                    {activeInfoTab === 'how-to-use' && (
+                      <>
+                        <h2 className="pd-tab-panel-heading">How to Use</h2>
+                        <ol className="pd-tab-steps">
+                          <li>Add 3 tablespoons (20 g) of porridge mix to 1 cup (250 ml) of water.</li>
+                          <li>Stir well and cook over medium heat for 5–7 minutes until creamy.</li>
+                          <li>Serve warm with Sri Lankan kithul jaggery or fresh coconut milk.</li>
+                        </ol>
+                      </>
+                    )}
+
+                    {activeInfoTab === 'ingredients' && (
+                      <>
+                        <h2 className="pd-tab-panel-heading">Ingredients</h2>
+                        <p className="pd-tab-panel-text">
+                          100% natural Sri Lankan heirloom rice, golden corn, and selected
+                          traditional grains. Gluten free, no added preservatives, no artificial
+                          colours or flavours.
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="pd-tab-panel-visual" aria-hidden="true">
+                    <img
+                      src="/assets/recipe-featured-1.jpg"
+                      alt=""
+                      className="pd-tab-panel-img"
+                      loading="lazy"
+                    />
+                    <div className="pd-tab-panel-fade" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Scrollable Product Details & Related Products */}
-            <div key={`info-${product.id}`} className="pd-info-col">
-              <a
-                href="#pd-reviews-anchor"
-                className="pd-buyers-link"
-                onClick={jumpToReviews}
-              >
-                20k+ Buyers | 1k+ Reviews
-              </a>
+            {/* RIGHT SIDEBAR RAIL: Key Benefits + Policies + Related Products */}
+            <aside className="pd-right-rail" aria-label="Product benefits and related items">
+              {/* Card 1: Key Benefits */}
+              <div className="pd-rail-card">
+                <h2 className="pd-benefits-heading">Key Benefits</h2>
+                <ul className="pd-benefits-list">
+                  <li>
+                    <span className="pd-benefit-tick" aria-hidden="true">✓</span>
+                    <span>Rich in natural fibre</span>
+                  </li>
+                  <li>
+                    <span className="pd-benefit-tick" aria-hidden="true">✓</span>
+                    <span>Supports sustained energy</span>
+                  </li>
+                  <li>
+                    <span className="pd-benefit-tick" aria-hidden="true">✓</span>
+                    <span>Ideal for traditional recipes</span>
+                  </li>
+                  <li>
+                    <span className="pd-benefit-tick" aria-hidden="true">✓</span>
+                    <span>Naturally wholesome and nourishing</span>
+                  </li>
+                </ul>
+              </div>
 
-              <h1 className="pd-title">
-                <span>{product.title}</span>
-                <span>Sri Lanka – {product.subtitle}</span>
-              </h1>
+              {/* Card 2: Delivery, Returns, Secure Payment */}
+              <div className="pd-rail-card pd-policies-card">
+                <div className="pd-policy-row">
+                  <span className="pd-policy-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <rect x="2.5" y="7" width="15" height="12" rx="1.8" />
+                      <path d="M17.5 11h4.6l3.4 3.5V19h-8v-8z" strokeLinejoin="round" />
+                      <circle cx="7.5" cy="20.5" r="2" fill="#f7f8f6" />
+                      <circle cx="21" cy="20.5" r="2" fill="#f7f8f6" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div className="pd-policy-title">Delivery</div>
+                    <div className="pd-policy-sub">Islandwide delivery in 2 – 4 working days.</div>
+                  </div>
+                </div>
 
-              <p className="pd-description">
-                Sobako {product.title} is a premium Sri Lankan traditional rice blend, naturally
-                nutritious and perfect for family meals, offering the authentic aroma and flavor
-                of heritage grains.
-              </p>
+                <div className="pd-policy-row">
+                  <span className="pd-policy-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path d="M14 4L23 8.8v10.4L14 24l-9-4.8V8.8L14 4z" strokeLinejoin="round" />
+                      <path d="M5 8.8L14 13.5l9-4.7M14 13.5V24" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div className="pd-policy-title">Returns</div>
+                    <div className="pd-policy-sub">7-day return policy (T&amp;C apply).</div>
+                  </div>
+                </div>
 
-              <div className="pd-price-block">
-                <div className="pd-price-main">{product.price} LKR</div>
-                <div className="pd-price-installment">
-                  3 X Rs. {installment} with <strong>mintpay</strong>
+                <div className="pd-policy-row">
+                  <span className="pd-policy-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <path d="M14 3.5L22.5 7v6.8c0 5.3-3.6 9.3-8.5 10.7-4.9-1.4-8.5-5.4-8.5-10.7V7L14 3.5z" strokeLinejoin="round" />
+                      <path d="M10.5 14l2.4 2.4 4.8-4.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div className="pd-policy-title">Secure Payment</div>
+                    <div className="pd-policy-sub">Multiple secure payment options.</div>
+                  </div>
                 </div>
               </div>
 
-              <div className="pd-stock-line">{stockCount} in stock</div>
+              {/* Card 3: Compact Related Products */}
+              <div className="pd-rail-card pd-rail-related">
+                <h2 className="pd-rail-related-heading">Related Products</h2>
 
-              <div className="pd-purchase-row">
-                <div className="pd-qty-stepper" aria-label="Quantity selector">
-                  <button
-                    type="button"
-                    className="pd-qty-btn"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
-                  >
-                    −
-                  </button>
-                  <span className="pd-qty-value">{qty}</span>
-                  <button
-                    type="button"
-                    className="pd-qty-btn"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Increase quantity"
-                  >
-                    +
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className={`pd-add-cart-btn ${addedToCart ? 'is-added' : ''}`}
-                  onClick={handleMainAddToCart}
-                >
-                  <span>{addedToCart ? 'Added to Cart' : 'Add to Cart'}</span>
-                  {addedToCart ? (
-                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                      <path d="M4.5 10.5l3.5 3.5 7.5-7.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  ) : (
-                    <svg className="arrow-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                      <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className={`pd-wishlist-btn ${isWishlisted ? 'is-wishlisted' : ''}`}
-                  onClick={() => onToggleWishlist(product.id)}
-                  aria-label="Toggle wishlist"
-                  title="Wishlist"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill={isWishlisted ? 'currentColor' : 'none'}
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  >
-                    <path
-                      d="M12 20.5C12 20.5 3.5 14.8 3.5 8.6C3.5 5.8 5.7 3.6 8.4 3.6C10.1 3.6 11.4 4.5 12 5.7C12.6 4.5 13.9 3.6 15.6 3.6C18.3 3.6 20.5 5.8 20.5 8.6C20.5 14.8 12 20.5 12 20.5Z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Related Products Stack (5 items inside soft rounded container) */}
-              <div className="pd-related-box">
-                <h2 className="pd-related-heading">Related Products</h2>
-
-                <div className="pd-related-list">
-                  {relatedProducts.map((rel, idx) => {
-                    const relQty = getRelatedQty(rel.id);
+                <div className="pd-rail-related-list">
+                  {relatedProducts.map((rel) => {
                     const relAdded = relatedAddedId === rel.id;
-                    const relInstallment = (rel.price / 3).toFixed(2);
-
                     return (
-                      <div
+                      <article
                         key={rel.id}
-                        className="pd-related-item"
-                        style={{ '--rel-i': idx }}
+                        className="pd-rail-rel-item"
+                        onClick={() => onSelectProduct(rel)}
                       >
-                        <button
-                          type="button"
-                          className="pd-related-thumb-btn"
-                          onClick={() => onSelectProduct(rel)}
-                          aria-label={`View ${rel.title}`}
-                        >
-                          <img src={rel.image} alt={rel.title} className="pd-related-thumb" />
-                        </button>
-
-                        <div
-                          className="pd-related-meta"
-                          onClick={() => onSelectProduct(rel)}
-                          role="button"
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              onSelectProduct(rel);
-                            }
-                          }}
-                        >
-                          <h3 className="pd-related-title">{rel.title}</h3>
-                          <p className="pd-related-sub">Sri Lanka – {rel.subtitle}</p>
-                          <span className="pd-related-pack">{rel.meta}</span>
-                          <span className="pd-related-price">LKR {rel.price.toFixed(2)}</span>
-                          <span className="pd-related-inst">
-                            3 X Rs. {relInstallment} with <strong>mintpay</strong>
+                        <div className="pd-rail-rel-thumb">
+                          <img src={rel.image} alt={rel.title} loading="lazy" />
+                        </div>
+                        <div className="pd-rail-rel-info">
+                          <h3 className="pd-rail-rel-title">{rel.title}</h3>
+                          <span className="pd-rail-rel-meta">{rel.meta}</span>
+                          <span className="pd-rail-rel-price">
+                            LKR {rel.price.toFixed(2)}
                           </span>
                         </div>
-
-                        <div className="pd-related-controls">
-                          <div className="pd-qty-stepper pd-qty-stepper--sm">
-                            <button
-                              type="button"
-                              className="pd-qty-btn"
-                              onClick={() => updateRelatedQty(rel.id, -1)}
-                              aria-label={`Decrease quantity for ${rel.title}`}
-                            >
-                              −
-                            </button>
-                            <span className="pd-qty-value">{relQty}</span>
-                            <button
-                              type="button"
-                              className="pd-qty-btn"
-                              onClick={() => updateRelatedQty(rel.id, 1)}
-                              aria-label={`Increase quantity for ${rel.title}`}
-                            >
-                              +
-                            </button>
-                          </div>
-
-                          <button
-                            type="button"
-                            className={`pd-related-add-btn ${relAdded ? 'is-added' : ''}`}
-                            onClick={() => handleRelatedAddToCart(rel.id)}
-                          >
-                            {relAdded ? 'Added ✓' : 'Add to cart'}
-                          </button>
-                        </div>
-                      </div>
+                        <button
+                          type="button"
+                          className={`pd-rail-cart-icon ${relAdded ? 'is-added' : ''}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRelatedAddToCart(rel.id);
+                          }}
+                          aria-label={`Add ${rel.title} to cart`}
+                          title="Add to cart"
+                        >
+                          {relAdded ? (
+                            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.3">
+                              <path d="M4.5 10.5l3.5 3.5 7.5-7.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          ) : (
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9">
+                              <path d="M3 4h2.5l2.2 10.2h10.6l2-7.2H6.5" strokeLinecap="round" strokeLinejoin="round" />
+                              <circle cx="9.2" cy="18.5" r="1.4" fill="currentColor" stroke="none" />
+                              <circle cx="17.2" cy="18.5" r="1.4" fill="currentColor" stroke="none" />
+                            </svg>
+                          )}
+                        </button>
+                      </article>
                     );
                   })}
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          2. Centered Product Accordion & Customer Reviews (Image 1 & Image 3)
+          2. Full-Width Centered Accordion Band (4 Items + Customer Reviews)
           ==================================================================== */}
       <section
-        id="pd-reviews-anchor"
         ref={accordionsRef}
+        id="pd-reviews-anchor"
         className={`pd-accordions-section ${accordionsVisible ? 'is-visible' : ''}`}
         aria-label="Product Details and Customer Reviews"
       >
         <div className="pd-accordions-wrap">
-          {accordionItems.map((item) => {
+          {accordions.map((item) => {
             const isOpen = openAccordionId === item.id;
             return (
-              <div key={item.id} className={`pd-acc-item ${isOpen ? 'is-open' : ''}`}>
+              <div
+                key={item.id}
+                className={`pd-acc-item ${isOpen ? 'is-open' : ''}`}
+              >
                 <button
                   type="button"
                   className="pd-acc-trigger"
                   aria-expanded={isOpen}
-                  onClick={() => toggleAccordion(item.id)}
+                  onClick={() => setOpenAccordionId(isOpen ? null : item.id)}
                 >
                   <span className="pd-acc-title">{item.title}</span>
                   <span className="pd-acc-icon" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path d="M10 4V16M4 10H16" strokeLinecap="round" />
-                    </svg>
+                    {isOpen ? '×' : '+'}
                   </span>
                 </button>
 
@@ -443,55 +775,47 @@ export default function ProductDetailView({
                       <div className="pd-reviews-wrap">
                         <div className="pd-reviews-list">
                           {SAMPLE_REVIEWS.map((rev) => {
-                            const vote = reviewVotes[rev.id];
+                            const userVote = reviewVotes[rev.id];
                             return (
                               <article key={rev.id} className="pd-review-card">
                                 <div className="pd-review-header">
-                                  <span className="pd-review-author">{rev.author}</span>
-                                  <span className="pd-review-dot">·</span>
+                                  <strong className="pd-review-author">{rev.author}</strong>
+                                  <span className="pd-review-dot">•</span>
                                   <span className="pd-review-date">{rev.date}</span>
                                 </div>
-
                                 <p className="pd-review-text">{rev.text}</p>
-
                                 <div className="pd-review-bottom">
-                                  {rev.photos.length > 0 ? (
-                                    <div className="pd-review-photos">
-                                      {rev.photos.map((photoSrc, pIdx) => (
-                                        <img
-                                          key={pIdx}
-                                          src={photoSrc}
-                                          alt="Customer meal photo"
-                                          className="pd-review-photo"
-                                          loading="lazy"
-                                        />
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <div />
-                                  )}
+                                  <div className="pd-review-photos">
+                                    {rev.photos.map((photo, pIdx) => (
+                                      <img
+                                        key={pIdx}
+                                        src={photo}
+                                        alt={`Customer photo ${pIdx + 1}`}
+                                        className="pd-review-photo"
+                                        loading="lazy"
+                                      />
+                                    ))}
+                                  </div>
 
                                   <div className="pd-review-votes">
                                     <button
                                       type="button"
-                                      className={`pd-vote-btn ${vote === 'up' ? 'is-voted' : ''}`}
+                                      className={`pd-vote-btn ${userVote === 'up' ? 'is-voted' : ''}`}
                                       onClick={() => handleVote(rev.id, 'up')}
-                                      aria-label="Helpful review"
-                                      title="Helpful"
+                                      aria-label="Mark review helpful"
                                     >
-                                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6">
-                                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" strokeLinecap="round" strokeLinejoin="round" />
+                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                        <path d="M7 10v10M14 9V5.5A2.5 2.5 0 0 0 11.5 3L7 10v10h10.28a2 2 0 0 0 1.98-1.7l1.1-7A2 2 0 0 0 18.38 9H14z" strokeLinecap="round" strokeLinejoin="round" />
                                       </svg>
                                     </button>
                                     <button
                                       type="button"
-                                      className={`pd-vote-btn ${vote === 'down' ? 'is-voted-down' : ''}`}
+                                      className={`pd-vote-btn ${userVote === 'down' ? 'is-voted-down' : ''}`}
                                       onClick={() => handleVote(rev.id, 'down')}
-                                      aria-label="Not helpful"
-                                      title="Not helpful"
+                                      aria-label="Mark review not helpful"
                                     >
-                                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6">
-                                        <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17" strokeLinecap="round" strokeLinejoin="round" />
+                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                        <path d="M17 14V4M10 15v3.5A2.5 2.5 0 0 0 12.5 21L17 14V4H6.72a2 2 0 0 0-1.98 1.7l-1.1 7A2 2 0 0 0 5.62 15H10z" strokeLinecap="round" strokeLinejoin="round" />
                                       </svg>
                                     </button>
                                   </div>
@@ -501,19 +825,15 @@ export default function ProductDetailView({
                           })}
                         </div>
 
-                        {/* Reviews Pagination + View All Reviews Button */}
                         <div className="pd-reviews-footer">
-                          <nav className="pd-reviews-pagination" aria-label="Review pages">
+                          <div className="pd-reviews-pagination" aria-label="Review pages">
                             <button
                               type="button"
                               className="pp-page-arrow"
-                              disabled={reviewPage === 1}
                               onClick={() => setReviewPage((p) => Math.max(1, p - 1))}
-                              aria-label="Previous review page"
+                              aria-label="Previous reviews page"
                             >
-                              <svg viewBox="0 0 14 16" width="9" height="10" aria-hidden="true">
-                                <path d="M2 8L12 1.5V14.5L2 8Z" fill="currentColor" />
-                              </svg>
+                              ‹
                             </button>
                             {[1, 2, 3].map((num) => (
                               <button
@@ -525,7 +845,7 @@ export default function ProductDetailView({
                                 {num}
                               </button>
                             ))}
-                            <span className="bp-page-ellipsis">…</span>
+                            <span className="pp-page-ellipsis">…</span>
                             <button
                               type="button"
                               className={`pp-page-num ${reviewPage === 7 ? 'is-active' : ''}`}
@@ -536,21 +856,14 @@ export default function ProductDetailView({
                             <button
                               type="button"
                               className="pp-page-arrow is-accent"
-                              disabled={reviewPage === 7}
-                              onClick={() => setReviewPage((p) => (p === 3 ? 7 : Math.min(7, p + 1)))}
-                              aria-label="Next review page"
+                              onClick={() => setReviewPage((p) => (p >= 7 ? 1 : p + 1))}
+                              aria-label="Next reviews page"
                             >
-                              <svg viewBox="0 0 14 16" width="9" height="10" aria-hidden="true">
-                                <path d="M12 8L2 14.5V1.5L12 8Z" fill="currentColor" />
-                              </svg>
+                              ›
                             </button>
-                          </nav>
+                          </div>
 
-                          <button
-                            type="button"
-                            className="pd-view-all-btn"
-                            onClick={() => setReviewPage(1)}
-                          >
+                          <button type="button" className="pd-view-all-btn">
                             View All Reviews
                           </button>
                         </div>
@@ -572,12 +885,12 @@ export default function ProductDetailView({
       <section
         ref={bannerRef}
         className={`pd-gift-banner ${bannerVisible ? 'is-visible' : ''}`}
-        aria-label="Traditional Goodness Wrapped With Love"
+        aria-label="Sobako Gift Hamper"
       >
         <div className="pd-gift-banner-inner">
           <img
             src="/assets/products-banner-2.png"
-            alt="Traditional Goodness Wrapped With Love — Build Your Sobako Hamper"
+            alt="Traditional Goodness Wrapped With Love — Sobako Gift Hamper"
             className="pd-gift-banner-img"
             loading="lazy"
           />
