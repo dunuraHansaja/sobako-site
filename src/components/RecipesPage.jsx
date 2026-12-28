@@ -418,8 +418,6 @@ export default function RecipesPage({ onOpenProducts }) {
                 </ul>
               </div>
 
-              <div className="rp-sidebar-divider" aria-hidden="true" />
-
               {/* Cook with Sobako Promo */}
               <div className="rp-cook-promo">
                 <h3 className="rp-cook-heading">

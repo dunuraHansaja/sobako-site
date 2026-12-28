@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 const NAV_ITEMS = [
   { label: 'Products', page: 'products', section: null, href: '#products-page' },
   { label: 'Recipes', page: 'recipes', section: null, href: '#recipes-page' },
-  { label: 'B2B', page: 'home', section: 'availability', href: '#b2b' },
+  { label: 'B2B', page: 'b2b', section: null, href: '#b2b-page' },
   { label: 'Blogs', page: 'blogs', section: null, href: '#blogs-page' },
   { label: 'About Us', page: 'home', section: 'about', href: '#about' },
   { label: 'Contact Us', page: 'contact', section: null, href: '#contact-page' },
@@ -88,7 +88,8 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
               (item.page === 'products' && currentPage === 'products') ||
               (item.page === 'recipes' && currentPage === 'recipes') ||
               (item.page === 'blogs' && currentPage === 'blogs') ||
-              (item.page === 'contact' && currentPage === 'contact');
+              (item.page === 'contact' && currentPage === 'contact') ||
+              (item.page === 'b2b' && currentPage === 'b2b');
             return (
               <a
                 key={item.label}

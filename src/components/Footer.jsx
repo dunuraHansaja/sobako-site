@@ -205,6 +205,9 @@ export default function Footer({ onNavigate }) {
                           } else if (item.label === 'Contact Us') {
                             e.preventDefault();
                             onNavigate('contact');
+                          } else if (item.label === 'B2B') {
+                            e.preventDefault();
+                            onNavigate('b2b');
                           } else if (item.label === 'Home') {
                             e.preventDefault();
                             onNavigate('home');

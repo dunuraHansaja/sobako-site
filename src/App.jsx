@@ -11,6 +11,7 @@ import ProductsPage from './components/ProductsPage.jsx';
 import RecipesPage from './components/RecipesPage.jsx';
 import BlogsPage from './components/BlogsPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
+import B2BPage from './components/B2BPage.jsx';
 import Footer from './components/Footer.jsx';
 
 function getPageFromHash() {
@@ -18,6 +19,7 @@ function getPageFromHash() {
   if (window.location.hash === '#recipes-page') return 'recipes';
   if (window.location.hash === '#blogs-page') return 'blogs';
   if (window.location.hash === '#contact-page') return 'contact';
+  if (window.location.hash === '#b2b-page') return 'b2b';
   return 'home';
 }
 
@@ -39,7 +41,7 @@ export default function App() {
 
   const navigateTo = useCallback(
     (page, sectionId = null) => {
-      if (page === 'products' || page === 'recipes' || page === 'blogs' || page === 'contact') {
+      if (page === 'products' || page === 'recipes' || page === 'blogs' || page === 'contact' || page === 'b2b') {
         const targetHash = `#${page}-page`;
         setCurrentPage(page);
         if (window.location.hash !== targetHash) {
@@ -85,6 +87,8 @@ export default function App() {
           <BlogsPage onOpenProducts={() => navigateTo('products')} />
         ) : currentPage === 'contact' ? (
           <ContactPage />
+        ) : currentPage === 'b2b' ? (
+          <B2BPage />
         ) : (
           <>
             <Hero onOpenProducts={() => navigateTo('products')} />

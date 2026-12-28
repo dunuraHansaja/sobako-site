@@ -284,10 +284,10 @@ const PRODUCT_CATEGORIES = [
 ];
 
 function getVisibleCardsCount() {
-  if (typeof window === 'undefined') return 3;
+  if (typeof window === 'undefined') return 4;
   if (window.innerWidth <= 640) return 1;
   if (window.innerWidth <= 1024) return 2;
-  return 3;
+  return 4;
 }
 
 export default function ProductsSection({ onOpenProducts }) {
@@ -299,6 +299,10 @@ export default function ProductsSection({ onOpenProducts }) {
   const [isVisible, setIsVisible] = useState(false);
   const [wishlistedIds, setWishlistedIds] = useState([]);
   const [cartAddedId, setCartAddedId] = useState(null);
+  const [touchOffset, setTouchOffset] = useState(0);
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
+  const isSwiping = useRef(false);
   const sectionRef = useRef(null);
 
   const currentCategory = PRODUCT_CATEGORIES[activeCategoryIdx];
@@ -344,7 +348,14 @@ export default function ProductsSection({ onOpenProducts }) {
     return () => clearInterval(timer);
   }, [isPaused, maxCarouselIdx]);
 
-  const handleSelectCategory = (idx) => {
+  const handleSelectCategory = (idx, event) => {
+    if (event && event.currentTarget && event.currentTarget.scrollIntoView) {
+      event.currentTarget.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
     if (idx === activeCategoryIdx || isSwitching) return;
     setIsSwitching(true);
     setTimeout(() => {
@@ -354,12 +365,66 @@ export default function ProductsSection({ onOpenProducts }) {
     }, 160);
   };
 
+  const handleCardMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = ((x - 0.5) * 9).toFixed(2);
+    const rotateX = ((0.5 - y) * 9).toFixed(2);
+    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--rx', `${rotateX}deg`);
+    card.style.setProperty('--ry', `${rotateY}deg`);
+  };
+
+  const handleCardMouseLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '40%');
+  };
+
   const handlePrevSlide = () => {
     setCarouselIdx((prev) => (prev <= 0 ? maxCarouselIdx : prev - 1));
   };
 
   const handleNextSlide = () => {
     setCarouselIdx((prev) => (prev >= maxCarouselIdx ? 0 : prev + 1));
+  };
+
+  const handleTouchStart = (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    isSwiping.current = false;
+    setIsPaused(true);
+  };
+
+  const handleTouchMove = (e) => {
+    if (touchStartX.current === null || !e.touches || e.touches.length === 0) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    const dy = e.touches[0].clientY - touchStartY.current;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
+      isSwiping.current = true;
+      setTouchOffset(dx);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (isSwiping.current) {
+      if (touchOffset < -40) {
+        handleNextSlide();
+      } else if (touchOffset > 40) {
+        handlePrevSlide();
+      }
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+    isSwiping.current = false;
+    setTouchOffset(0);
+    setIsPaused(false);
   };
 
   const toggleWishlist = (id) => {
@@ -383,18 +448,8 @@ export default function ProductsSection({ onOpenProducts }) {
       aria-label="Sobako Traditional Rice Products"
     >
       <div className="products-container">
-        {/* Top Header + Horizontal Category Filter Tabs */}
+        {/* Horizontal Category Filter Tabs */}
         <header className="products-header">
-          <h2 className="products-heading">
-            <span>
-              The <em className="products-heading-highlight">goodness</em> of Sri Lankan
-            </span>
-            <span>traditional rice, for your family.</span>
-          </h2>
-          <p className="products-subheading">
-            Carefully selected rice varieties, naturally nutritious and full of authentic flavour.
-          </p>
-
           <div className="products-tabs-bar" role="tablist" aria-label="Product Categories">
             {PRODUCT_CATEGORIES.map((cat, idx) => {
               const isActive = idx === activeCategoryIdx;
@@ -405,7 +460,7 @@ export default function ProductsSection({ onOpenProducts }) {
                   role="tab"
                   aria-selected={isActive}
                   className={`products-tab-pill ${isActive ? 'is-active' : ''}`}
-                  onClick={() => handleSelectCategory(idx)}
+                  onClick={(e) => handleSelectCategory(idx, e)}
                 >
                   {cat.tabLabel}
                 </button>
@@ -414,117 +469,126 @@ export default function ProductsSection({ onOpenProducts }) {
           </div>
         </header>
 
-        {/* Compact Left Dark-Brown Banner + Single-Line Right Product Carousel */}
+        {/* Category Lineup Header + Peek Horizontal Product Carousel */}
         <div
           className="products-showcase-layout"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Compact Left Dark-Brown Category Card */}
-          <aside className="category-banner-card">
-            <img
-              src="/assets/raksha-mask.png"
-              alt=""
-              aria-hidden="true"
-              className="banner-raksha-bg"
-            />
-
-            <div className={`banner-top-meta ${isSwitching ? 'is-switching' : ''}`}>
-              <span className="banner-choices-pill">{currentCategory.choicesText}</span>
+          <div className="products-lineup-bar">
+            <div className="products-lineup-info">
+              <span className="products-lineup-count">
+                {currentCategory.products.length} products
+              </span>
+              <h3 className="products-lineup-title">{currentCategory.title}</h3>
+              <p className="products-lineup-desc">{currentCategory.description}</p>
             </div>
+            <button
+              type="button"
+              className="products-shop-now-btn"
+              onClick={() => onOpenProducts && onOpenProducts()}
+            >
+              Shop Now
+            </button>
+          </div>
 
-            <div className={`banner-pouches-fan ${isSwitching ? 'is-switching' : ''}`} aria-hidden="true">
-              {currentCategory.fanImages.map((imgSrc, fanIdx) => (
-                <div
-                  key={`${currentCategory.id}-fan-${fanIdx}`}
-                  className={`fan-pouch-item fan-pos-${fanIdx + 1}`}
-                >
-                  <img src={imgSrc} alt="" className="fan-pouch-img" />
-                </div>
-              ))}
-            </div>
-
-            <div className={`banner-text-content ${isSwitching ? 'is-switching' : ''}`}>
-              <h3 className="banner-title">{currentCategory.title}</h3>
-              <p className="banner-desc">{currentCategory.description}</p>
-
-              <a
-                href="#products-page"
-                className="btn-explore-heritage"
-                onClick={(e) => {
-                  if (onOpenProducts) {
-                    e.preventDefault();
-                    onOpenProducts();
-                  }
-                }}
-              >
-                <span>Explore Our Heritage</span>
-                <svg
-                  className="arrow-icon"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-            </div>
-          </aside>
-
-          {/* Right Single-Line Product Carousel */}
           <div className="products-carousel-col">
-            <div className={`products-carousel-viewport ${isSwitching ? 'is-switching' : ''}`}>
+            <div
+              className={`products-carousel-viewport ${isSwitching ? 'is-switching' : ''}`}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={handleTouchEnd}
+            >
               <div
-                className="products-carousel-track"
+                className={`products-carousel-track ${touchOffset !== 0 ? 'is-dragging' : ''}`}
                 style={{
                   '--visible-count': visibleCount,
-                  transform: `translateX(-${carouselIdx * (100 / visibleCount)}%)`,
+                  transform: `translateX(calc(-${carouselIdx} * var(--slide-step, 25%) + ${touchOffset}px))`,
                 }}
               >
-                {currentCategory.products.map((product) => {
+                {currentCategory.products.map((product, idx) => {
                   const isWishlisted = wishlistedIds.includes(product.id);
                   const isAdded = cartAddedId === product.id;
+                  const numericPrice = parseFloat(String(product.price).replace(/[^0-9.]/g, '')) || 0;
+                  const installment = (numericPrice / 3).toFixed(2);
 
                   return (
                     <div key={product.id} className="products-carousel-slide">
                       <article
-                        className="product-card"
+                        className="pp-product-card"
+                        style={{ '--card-i': idx, cursor: 'pointer' }}
                         onClick={() => onOpenProducts && onOpenProducts()}
+                        onMouseMove={handleCardMouseMove}
+                        onMouseLeave={handleCardMouseLeave}
                       >
-                        <div className="product-card-top">
-                          <span className="product-badge">{currentCategory.badge}</span>
+                        {/* Subtle Raksha Watermark Reveal on Hover */}
+                        <img
+                          src="/assets/card-raksha-watermark.png"
+                          alt=""
+                          aria-hidden="true"
+                          className="pp-card-watermark"
+                        />
+
+                        {/* Top-Right Green Category Pill */}
+                        <div className="pp-card-top">
+                          <span className="pp-card-badge">{currentCategory.badge}</span>
                         </div>
 
-                        <div className="product-image-wrap">
+                        {/* Product Pouch Image */}
+                        <div className="pp-card-img-wrap">
                           <img
                             src={product.image}
                             alt={product.title}
-                            className="product-pouch-img"
+                            className="pp-card-img"
                             loading="lazy"
                           />
                         </div>
 
-                        <div className="product-card-body">
-                          <h3 className="product-title">{product.title}</h3>
-                          <p className="product-subtitle">{product.subtitle}</p>
+                        {/* Card Info & Footer */}
+                        <div className="pp-card-body">
+                          <h3 className="pp-card-title">{product.title}</h3>
+                          <p className="pp-card-subtitle">{product.subtitle}</p>
 
-                          <div className="product-card-footer">
-                            <div className="product-price-block">
-                              <span className="product-meta">{product.meta}</span>
-                              <span className="product-price">{product.price}</span>
+                          <div className="pp-card-footer">
+                            <div className="pp-card-price-block">
+                              <span className="pp-card-meta">{product.meta}</span>
+                              <span className="pp-card-price">{product.price}</span>
+                              <span className="pp-card-installment">
+                                3 X Rs. {installment} with <strong>mintpay</strong>
+                              </span>
                             </div>
 
-                            <div className="product-card-actions">
+                            <div className="pp-card-actions">
                               <button
                                 type="button"
-                                className={`product-action-btn ${isAdded ? 'is-added' : ''}`}
+                                className={`pp-icon-action ${isWishlisted ? 'is-wishlisted' : ''}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleWishlist(product.id);
+                                }}
+                                aria-label="Toggle wishlist"
+                                title="Wishlist"
+                              >
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  width="19"
+                                  height="19"
+                                  fill={isWishlisted ? 'currentColor' : 'none'}
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                >
+                                  <path
+                                    d="M12 20.5C12 20.5 3.5 14.8 3.5 8.6C3.5 5.8 5.7 3.6 8.4 3.6C10.1 3.6 11.4 4.5 12 5.7C12.6 4.5 13.9 3.6 15.6 3.6C18.3 3.6 20.5 5.8 20.5 8.6C20.5 14.8 12 20.5 12 20.5Z"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </button>
+
+                              <button
+                                type="button"
+                                className={`pp-icon-action ${isAdded ? 'is-added' : ''}`}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   triggerCartFeedback(product.id);
@@ -535,19 +599,19 @@ export default function ProductsSection({ onOpenProducts }) {
                                 {isAdded ? (
                                   <svg
                                     viewBox="0 0 24 24"
-                                    width="18"
-                                    height="18"
+                                    width="20"
+                                    height="20"
                                     fill="none"
                                     stroke="#0d6835"
-                                    strokeWidth="2.3"
+                                    strokeWidth="2.4"
                                   >
                                     <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                                   </svg>
                                 ) : (
                                   <svg
                                     viewBox="0 0 26 24"
-                                    width="20"
-                                    height="18"
+                                    width="21"
+                                    height="19"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
                                   >
@@ -569,33 +633,6 @@ export default function ProductsSection({ onOpenProducts }) {
                                     />
                                   </svg>
                                 )}
-                              </button>
-
-                              <button
-                                type="button"
-                                className={`product-action-btn ${isWishlisted ? 'is-wishlisted' : ''}`}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  toggleWishlist(product.id);
-                                }}
-                                aria-label="Add to wishlist"
-                                title="Add to wishlist"
-                              >
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  width="17"
-                                  height="17"
-                                  fill={isWishlisted ? 'currentColor' : 'none'}
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M12 20.5C12 20.5 3.5 14.8 3.5 8.6C3.5 5.8 5.7 3.6 8.4 3.6C10.1 3.6 11.4 4.5 12 5.7C12.6 4.5 13.9 3.6 15.6 3.6C18.3 3.6 20.5 5.8 20.5 8.6C20.5 14.8 12 20.5 12 20.5Z"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                  />
-                                </svg>
                               </button>
                             </div>
                           </div>
@@ -630,8 +667,8 @@ export default function ProductsSection({ onOpenProducts }) {
                   onClick={handlePrevSlide}
                   aria-label="Previous products"
                 >
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M10 3.5L5.5 8 10 12.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                    <path d="M10.5 3.5L5 8l5.5 4.5V3.5z" />
                   </svg>
                 </button>
                 <button
@@ -640,8 +677,8 @@ export default function ProductsSection({ onOpenProducts }) {
                   onClick={handleNextSlide}
                   aria-label="Next products"
                 >
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M6 3.5L10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                    <path d="M5.5 3.5L11 8l-5.5 4.5V3.5z" />
                   </svg>
                 </button>
               </div>

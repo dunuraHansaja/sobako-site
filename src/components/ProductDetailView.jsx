@@ -225,7 +225,7 @@ export default function ProductDetailView({
               <div key={product.id} className="pd-media-stage">
                 <div className="pd-media-glow" aria-hidden="true" />
                 <img
-                  src={product.image}
+                  src="/assets/pouch-detail-hd.png"
                   alt={product.title}
                   className="pd-main-img"
                 />
