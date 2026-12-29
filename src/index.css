@@ -1291,6 +1291,10 @@ body,
   box-shadow: 0 10px 22px -12px rgba(14, 108, 55, 0.55);
 }
 
+.products-shop-now-mobile-wrap {
+  display: none;
+}
+
 /* ==========================================================================
    Centered Single-Line Horizontal Product Carousel
    ========================================================================== */
@@ -1372,10 +1376,21 @@ body,
     margin-bottom: 18px;
   }
 
+  .products-shop-now-desktop {
+    display: none;
+  }
+
+  .products-shop-now-mobile-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+  }
+
   .products-shop-now-btn {
-    width: 100%;
-    min-width: 0;
-    padding: 13px 24px;
+    width: auto;
+    min-width: 170px;
+    padding: 12px 28px;
+    font-size: 0.9rem;
   }
 }
 

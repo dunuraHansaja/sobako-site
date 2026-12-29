@@ -499,7 +499,7 @@ export default function ProductsSection({
             </div>
             <button
               type="button"
-              className="products-shop-now-btn"
+              className="products-shop-now-btn products-shop-now-desktop"
               onClick={() => onOpenProducts && onOpenProducts()}
             >
               Shop Now
@@ -697,6 +697,17 @@ export default function ProductsSection({
                   </svg>
                 </button>
               </div>
+            </div>
+
+            {/* Mobile-only centered Shop Now button below carousel */}
+            <div className="products-shop-now-mobile-wrap">
+              <button
+                type="button"
+                className="products-shop-now-btn"
+                onClick={() => onOpenProducts && onOpenProducts()}
+              >
+                Shop Now
+              </button>
             </div>
           </div>
         </div>
