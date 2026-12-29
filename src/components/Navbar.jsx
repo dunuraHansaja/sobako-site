@@ -9,7 +9,12 @@ const NAV_ITEMS = [
   { label: 'Contact Us', page: 'contact', section: null, href: '#contact-page' },
 ];
 
-export default function Navbar({ currentPage = 'home', onNavigate, cartCount = 0 }) {
+export default function Navbar({
+  currentPage = 'home',
+  onNavigate,
+  cartCount = 0,
+  wishlistCount = 0,
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -106,10 +111,17 @@ export default function Navbar({ currentPage = 'home', onNavigate, cartCount = 0
 
         {/* Action Icons & Mobile Hamburger Button */}
         <div className="nav-actions">
-          <button className="icon-btn" aria-label="Wishlist" title="Wishlist" type="button">
+          <button
+            className={`icon-btn nav-cart-btn ${currentPage === 'wishlist' ? 'is-active' : ''}`}
+            aria-label={`Wishlist (${wishlistCount} saved)`}
+            title="Wishlist"
+            type="button"
+            onClick={() => onNavigate && onNavigate('wishlist')}
+          >
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
+            {wishlistCount > 0 && <span className="nav-cart-badge">{wishlistCount}</span>}
           </button>
 
           <button
@@ -125,7 +137,13 @@ export default function Navbar({ currentPage = 'home', onNavigate, cartCount = 0
             {cartCount > 0 && <span className="nav-cart-badge">{cartCount}</span>}
           </button>
 
-          <button className="icon-btn" aria-label="User Account" title="Account" type="button">
+          <button
+            className={`icon-btn ${currentPage === 'profile' ? 'is-active' : ''}`}
+            aria-label="User Account"
+            title="My Profile"
+            type="button"
+            onClick={() => onNavigate && onNavigate('profile')}
+          >
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
               <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.34 0-10 1.67-10 5V22h20v-2.5c0-3.33-6.66-5-10-5z" />
             </svg>

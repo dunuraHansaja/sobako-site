@@ -75,7 +75,7 @@ const WHY_PARTNER_ITEMS = [
   },
 ];
 
-export default function B2BPage() {
+export default function B2BPage({ onOpenCategory }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -125,8 +125,14 @@ export default function B2BPage() {
     );
   };
 
-  const handleBannerClick = (label) => {
-    setSelectedProducts((prev) => (prev.includes(label) ? prev : [...prev, label]));
+  const handleBannerClick = (cat) => {
+    if (onOpenCategory) {
+      onOpenCategory(cat.id);
+      return;
+    }
+    setSelectedProducts((prev) =>
+      prev.includes(cat.label) ? prev : [...prev, cat.label]
+    );
     if (formRef.current && window.innerWidth <= 960) {
       formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -580,16 +586,16 @@ export default function B2BPage() {
                       key={cat.id}
                       className={`b2b-cat-banner ${isSelected ? 'is-selected' : ''}`}
                       style={{ '--b2b-i': idx }}
-                      onClick={() => handleBannerClick(cat.label)}
+                      onClick={() => handleBannerClick(cat)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          handleBannerClick(cat.label);
+                          handleBannerClick(cat);
                         }
                       }}
-                      aria-label={`Select ${cat.label} for quote`}
+                      aria-label={`View ${cat.label} export catalog`}
                     >
                       <img
                         src={cat.image}

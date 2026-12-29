@@ -290,7 +290,12 @@ function getVisibleCardsCount() {
   return 4;
 }
 
-export default function ProductsSection({ onOpenProducts }) {
+export default function ProductsSection({
+  onOpenProducts,
+  wishlistIds = [],
+  onToggleWishlist,
+  onAddToCart,
+}) {
   const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
   const [carouselIdx, setCarouselIdx] = useState(0);
   const [visibleCount, setVisibleCount] = useState(getVisibleCardsCount);
@@ -427,16 +432,25 @@ export default function ProductsSection({ onOpenProducts }) {
     setIsPaused(false);
   };
 
-  const toggleWishlist = (id) => {
-    setWishlistedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const toggleWishlist = (product) => {
+    if (onToggleWishlist) {
+      onToggleWishlist({ ...product, category: currentCategory.badge });
+    } else {
+      setWishlistedIds((prev) =>
+        prev.includes(product.id)
+          ? prev.filter((item) => item !== product.id)
+          : [...prev, product.id]
+      );
+    }
   };
 
-  const triggerCartFeedback = (id) => {
-    setCartAddedId(id);
+  const triggerCartFeedback = (product) => {
+    if (onAddToCart) {
+      onAddToCart({ ...product, category: currentCategory.badge }, 1, false);
+    }
+    setCartAddedId(product.id);
     setTimeout(() => {
-      setCartAddedId((curr) => (curr === id ? null : curr));
+      setCartAddedId((curr) => (curr === product.id ? null : curr));
     }, 950);
   };
 
@@ -508,7 +522,8 @@ export default function ProductsSection({ onOpenProducts }) {
                 }}
               >
                 {currentCategory.products.map((product, idx) => {
-                  const isWishlisted = wishlistedIds.includes(product.id);
+                  const activeWishIds = onToggleWishlist ? wishlistIds : wishlistedIds;
+                  const isWishlisted = activeWishIds.includes(product.id);
                   const isAdded = cartAddedId === product.id;
                   const numericPrice = parseFloat(String(product.price).replace(/[^0-9.]/g, '')) || 0;
                   const installment = (numericPrice / 3).toFixed(2);
@@ -565,7 +580,7 @@ export default function ProductsSection({ onOpenProducts }) {
                                 className={`pp-icon-action ${isWishlisted ? 'is-wishlisted' : ''}`}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  toggleWishlist(product.id);
+                                  toggleWishlist(product);
                                 }}
                                 aria-label="Toggle wishlist"
                                 title="Wishlist"
@@ -591,7 +606,7 @@ export default function ProductsSection({ onOpenProducts }) {
                                 className={`pp-icon-action ${isAdded ? 'is-added' : ''}`}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  triggerCartFeedback(product.id);
+                                  triggerCartFeedback(product);
                                 }}
                                 aria-label="Add to cart"
                                 title="Add to cart"

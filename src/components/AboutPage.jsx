@@ -441,7 +441,6 @@ export default function AboutPage({ onOpenProducts, onOpenContact }) {
                     <div className="au-offer-body">
                       <h3 className="au-offer-title">{item.title}</h3>
                       <p className="au-offer-desc">{item.description}</p>
-                      <span className="au-offer-arrow" aria-hidden="true">→</span>
                     </div>
                   </article>
                 </div>
@@ -551,35 +550,6 @@ export default function AboutPage({ onOpenProducts, onOpenContact }) {
                   create opportunities.
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* Sustainability & Responsibility Split Feature Banner */}
-          <div className="au-sustain-banner">
-            <div className="au-sustain-media">
-              <img
-                src="/assets/about-paddy.jpg"
-                alt="Sri Lankan paddy harvest and sustainable farming"
-                className="au-sustain-img"
-                loading="lazy"
-              />
-              <div className="au-sustain-fade" aria-hidden="true" />
-            </div>
-
-            <div className="au-sustain-content">
-              <div className="au-sustain-title-row">
-                <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d="M6 22C8 12 15 6 24 5C22 15 16 21 6 22Z" strokeLinejoin="round" />
-                  <path d="M6 22l8-8" strokeLinecap="round" />
-                </svg>
-                <h3 className="au-sustain-title">Sustainability &amp; Responsibility</h3>
-              </div>
-              <p className="au-sustain-desc">
-                Sobako is more than a food brand—we are a movement. We actively support
-                local farmers and source responsibly grown ingredients. We are committed to
-                sustainable practices and eco-friendly packaging, because caring for your
-                health must also mean caring for the planet.
-              </p>
             </div>
           </div>
         </div>

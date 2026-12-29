@@ -12,10 +12,52 @@ import RecipesPage from './components/RecipesPage.jsx';
 import BlogsPage from './components/BlogsPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
 import B2BPage from './components/B2BPage.jsx';
+import B2BCatalogPage from './components/B2BCatalogPage.jsx';
 import AboutPage from './components/AboutPage.jsx';
 import CartPage from './components/CartPage.jsx';
 import CheckoutPage from './components/CheckoutPage.jsx';
+import ProfilePage from './components/ProfilePage.jsx';
+import WishlistPage from './components/WishlistPage.jsx';
 import Footer from './components/Footer.jsx';
+
+const INITIAL_WISHLIST = [
+  {
+    id: 'p-1',
+    title: 'Rice Mix Porridge Sri Lanka',
+    subtitle: 'Nutritious Rice Blend',
+    category: 'Porridge',
+    meta: '200g | 10 servings',
+    price: 495,
+    image: '/assets/pouch-cat-2.png',
+  },
+  {
+    id: 'p-2',
+    title: 'Heenbovitiya Herbal Porridge',
+    subtitle: 'Traditional Herbal Blend',
+    category: 'Herbal Porridge',
+    meta: '200g | 10 servings',
+    price: 540,
+    image: '/assets/pouch-cat-3.png',
+  },
+  {
+    id: 'p-4',
+    title: 'Suwandel Traditional Rice',
+    subtitle: 'Aromatic Heirloom Rice',
+    category: 'Traditional Rice',
+    meta: '800g | 12 servings',
+    price: 980,
+    image: '/assets/pouch-cat-5.png',
+  },
+  {
+    id: 'p-5',
+    title: 'Kalu Heenati Porridge Mix',
+    subtitle: 'Antioxidant Whole Grain',
+    category: 'Porridge',
+    meta: '200g | 10 servings',
+    price: 560,
+    image: '/assets/pouch-cat-4.png',
+  },
+];
 
 const INITIAL_CART = [
   {
@@ -36,18 +78,31 @@ function getPageFromHash() {
   if (window.location.hash === '#blogs-page') return 'blogs';
   if (window.location.hash === '#contact-page') return 'contact';
   if (window.location.hash === '#b2b-page') return 'b2b';
+  if (window.location.hash === '#b2b-catalog-page') return 'b2b-catalog';
   if (window.location.hash === '#about-page') return 'about';
   if (window.location.hash === '#cart-page') return 'cart';
   if (window.location.hash === '#checkout-page') return 'checkout';
+  if (window.location.hash === '#profile-page') return 'profile';
+  if (window.location.hash === '#wishlist-page') return 'wishlist';
   return 'home';
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [cartItems, setCartItems] = useState(INITIAL_CART);
+  const [wishlistItems, setWishlistItems] = useState(INITIAL_WISHLIST);
   const [buyNowItem, setBuyNowItem] = useState(null);
+  const [b2bTargetCategory, setB2bTargetCategory] = useState(null);
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const wishlistCount = wishlistItems.length;
+  const wishlistIds = wishlistItems.map((item) => item.id);
+
+  const normalizePrice = (val) => {
+    if (typeof val === 'number' && !Number.isNaN(val)) return val;
+    const parsed = parseFloat(String(val || '0').replace(/[^0-9.]/g, ''));
+    return Number.isNaN(parsed) ? 0 : parsed;
+  };
 
   // Keep browser Back/Forward buttons synced with page state
   useEffect(() => {
@@ -70,9 +125,12 @@ export default function App() {
         page === 'blogs' ||
         page === 'contact' ||
         page === 'b2b' ||
+        page === 'b2b-catalog' ||
         page === 'about' ||
         page === 'cart' ||
-        page === 'checkout'
+        page === 'checkout' ||
+        page === 'profile' ||
+        page === 'wishlist'
       ) {
         const targetHash = `#${page}-page`;
         setCurrentPage(page);
@@ -108,6 +166,7 @@ export default function App() {
 
   const handleAddToCartAndOpen = useCallback(
     (product, qty = 1, openCart = true) => {
+      const priceNum = normalizePrice(product.price);
       setCartItems((prev) => {
         const existing = prev.find((i) => i.id === product.id);
         if (existing) {
@@ -121,9 +180,9 @@ export default function App() {
             id: product.id,
             title: product.title,
             subtitle: product.subtitle || '',
-            category: product.category || '',
+            category: product.category || product.badge || '',
             meta: product.meta || '200g | 10 servings',
-            price: product.price,
+            price: priceNum,
             image: product.image,
             qty,
           },
@@ -134,6 +193,28 @@ export default function App() {
     },
     [navigateTo]
   );
+
+  const handleToggleWishlist = useCallback((product) => {
+    const priceNum = normalizePrice(product.price);
+    setWishlistItems((prev) => {
+      const exists = prev.some((item) => item.id === product.id);
+      if (exists) {
+        return prev.filter((item) => item.id !== product.id);
+      }
+      return [
+        ...prev,
+        {
+          id: product.id,
+          title: product.title,
+          subtitle: product.subtitle || '',
+          category: product.category || product.badge || 'Sobako',
+          meta: product.meta || '200g | 10 servings',
+          price: priceNum,
+          image: product.image,
+        },
+      ];
+    });
+  }, []);
 
   const handleBuyNow = useCallback(
     (product, qty = 1) => {
@@ -174,13 +255,30 @@ export default function App() {
     }
   }, [buyNowItem]);
 
+  const handleRemoveWishlistItem = useCallback((id) => {
+    setWishlistItems((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+
+  const handleMoveAllWishlistToCart = useCallback(() => {
+    wishlistItems.forEach((item, idx) => {
+      handleAddToCartAndOpen(item, 1, idx === wishlistItems.length - 1);
+    });
+  }, [wishlistItems, handleAddToCartAndOpen]);
+
   return (
     <div className="page-wrapper">
       <LoadingScreen />
-      <Navbar currentPage={currentPage} onNavigate={navigateTo} cartCount={cartCount} />
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={navigateTo}
+        cartCount={cartCount}
+        wishlistCount={wishlistCount}
+      />
       <main>
         {currentPage === 'products' ? (
           <ProductsPage
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
             onAddToCart={handleAddToCartAndOpen}
             onBuyNow={handleBuyNow}
           />
@@ -191,7 +289,18 @@ export default function App() {
         ) : currentPage === 'contact' ? (
           <ContactPage />
         ) : currentPage === 'b2b' ? (
-          <B2BPage />
+          <B2BPage
+            onOpenCategory={(catId) => {
+              setB2bTargetCategory(catId);
+              navigateTo('b2b-catalog');
+            }}
+          />
+        ) : currentPage === 'b2b-catalog' ? (
+          <B2BCatalogPage
+            targetCategoryId={b2bTargetCategory}
+            onRequestQuote={() => navigateTo('b2b')}
+            onBackToB2B={() => navigateTo('b2b')}
+          />
         ) : currentPage === 'about' ? (
           <AboutPage
             onOpenProducts={() => navigateTo('products')}
@@ -218,11 +327,32 @@ export default function App() {
             onContinueShopping={() => navigateTo('products')}
             onOrderComplete={handleOrderComplete}
           />
+        ) : currentPage === 'profile' ? (
+          <ProfilePage
+            wishlistItems={wishlistItems}
+            onRemoveWishlistItem={handleRemoveWishlistItem}
+            onAddToCart={handleAddToCartAndOpen}
+            onOpenProducts={() => navigateTo('products')}
+          />
+        ) : currentPage === 'wishlist' ? (
+          <WishlistPage
+            wishlistItems={wishlistItems}
+            onRemoveItem={handleRemoveWishlistItem}
+            onAddToCart={handleAddToCartAndOpen}
+            onBuyNow={handleBuyNow}
+            onMoveAllToCart={handleMoveAllWishlistToCart}
+            onContinueShopping={() => navigateTo('products')}
+          />
         ) : (
           <>
             <Hero onOpenProducts={() => navigateTo('products')} />
             <AboutSection />
-            <ProductsSection onOpenProducts={() => navigateTo('products')} />
+            <ProductsSection
+              onOpenProducts={() => navigateTo('products')}
+              wishlistIds={wishlistIds}
+              onToggleWishlist={handleToggleWishlist}
+              onAddToCart={handleAddToCartAndOpen}
+            />
             <RecipesSection onOpenRecipes={() => navigateTo('recipes')} />
             <TestimonialsSection onOpenContact={() => navigateTo('contact')} />
             <AvailabilitySection onOpenProducts={() => navigateTo('products')} />
