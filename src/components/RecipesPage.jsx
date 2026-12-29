@@ -290,7 +290,7 @@ export default function RecipesPage({ onOpenProducts }) {
           <div className="rp-featured-wrap">
             <button
               type="button"
-              className="rp-carousel-arrow rp-arrow-prev"
+              className="rp-carousel-arrow rp-arrow-prev rp-carousel-arrow-desktop"
               onClick={() => setFeaturedIdx(prevSlideIdx)}
               aria-label="Previous featured recipe"
             >
@@ -331,7 +331,7 @@ export default function RecipesPage({ onOpenProducts }) {
 
             <button
               type="button"
-              className="rp-carousel-arrow rp-arrow-next"
+              className="rp-carousel-arrow rp-arrow-next rp-carousel-arrow-desktop"
               onClick={() => setFeaturedIdx(nextSlideIdx)}
               aria-label="Next featured recipe"
             >
@@ -365,19 +365,43 @@ export default function RecipesPage({ onOpenProducts }) {
           </div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="rp-carousel-dots" role="tablist" aria-label="Featured recipe slides">
-          {FEATURED_SLIDES.map((slide, idx) => (
-            <button
-              key={slide.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === featuredIdx}
-              aria-label={`Slide ${idx + 1}: ${slide.titleLine1} ${slide.titleLine2}`}
-              className={`rp-dot ${idx === featuredIdx ? 'is-active' : ''}`}
-              onClick={() => setFeaturedIdx(idx)}
-            />
-          ))}
+        {/* Pagination Dots + Mobile/Tablet Arrows */}
+        <div className="rp-carousel-controls-bar">
+          <button
+            type="button"
+            className="rp-carousel-arrow-mobile"
+            onClick={() => setFeaturedIdx(prevSlideIdx)}
+            aria-label="Previous featured recipe"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <path d="M12.5 5L7.5 10l5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+
+          <div className="rp-carousel-dots" role="tablist" aria-label="Featured recipe slides">
+            {FEATURED_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === featuredIdx}
+                aria-label={`Slide ${idx + 1}: ${slide.titleLine1} ${slide.titleLine2}`}
+                className={`rp-dot ${idx === featuredIdx ? 'is-active' : ''}`}
+                onClick={() => setFeaturedIdx(idx)}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="rp-carousel-arrow-mobile"
+            onClick={() => setFeaturedIdx(nextSlideIdx)}
+            aria-label="Next featured recipe"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </section>
 
