@@ -19,6 +19,7 @@ import CheckoutPage from './components/CheckoutPage.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
 import WishlistPage from './components/WishlistPage.jsx';
 import Footer from './components/Footer.jsx';
+import RakshaChatbot from './components/RakshaChatbot.jsx';
 
 const INITIAL_WISHLIST = [
   {
@@ -360,6 +361,15 @@ export default function App() {
         )}
       </main>
       <Footer onNavigate={navigateTo} />
+      <RakshaChatbot
+        currentPage={currentPage}
+        onNavigate={navigateTo}
+        cartItems={cartItems}
+        wishlistItems={wishlistItems}
+        onAddToCart={handleAddToCartAndOpen}
+        onToggleWishlist={handleToggleWishlist}
+        onBuyNow={handleBuyNow}
+      />
     </div>
   );
 }
